@@ -150,19 +150,10 @@
       cursor: not-allowed;
     }
 
-    .theme-badge {
-      position: absolute;
-      bottom: -3px;
-      right: -3px;
-      background: var(--indigo);
-      color: #ffffff;
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 1.5px 4.5px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-      text-transform: uppercase;
+    #themeIcon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .status-dot {
@@ -633,10 +624,9 @@
         <h1 class="page-title">Stock Position — DEVICES</h1>
       </div>
       <div class="header-actions">
-        <!-- Appearance Toggle Button (Default: Auto by Device) -->
+        <!-- Appearance Toggle Button (Default: Auto by Device, Icon Only) -->
         <button class="circle-icon-btn" id="themeBtn" title="Appearance: Auto (Device)" onclick="cycleAppearance()">
           <span id="themeIcon"></span>
-          <span class="theme-badge" id="themeBadge">AUTO</span>
         </button>
 
         <!-- Refresh Stock Button -->
@@ -771,20 +761,18 @@
     let activeCategory = 'ALL';
     let currentThemeMode = localStorage.getItem('digimap_ui_theme') || 'auto';
 
-    // Appearance Management (Default: Auto by Device)
+    // Appearance Management (Default: Auto by Device, Icon Only)
     function applyAppearance(mode) {
       currentThemeMode = THEME_MODES.includes(mode) ? mode : 'auto';
       const root = document.documentElement;
       const iconEl = document.getElementById('themeIcon');
-      const badgeEl = document.getElementById('themeBadge');
       const btnEl = document.getElementById('themeBtn');
 
       if (currentThemeMode === 'auto') {
         root.removeAttribute('data-theme');
-        badgeEl.textContent = 'AUTO';
         btnEl.title = 'Appearance: Auto (Default Device)';
         iconEl.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
             <line x1="8" y1="21" x2="16" y2="21" />
             <line x1="12" y1="17" x2="12" y2="21" />
@@ -792,10 +780,9 @@
         `;
       } else if (currentThemeMode === 'light') {
         root.setAttribute('data-theme', 'light');
-        badgeEl.textContent = 'LIGHT';
         btnEl.title = 'Appearance: Light Mode';
         iconEl.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="5" />
             <line x1="12" y1="1" x2="12" y2="3" />
             <line x1="12" y1="21" x2="12" y2="23" />
@@ -809,10 +796,9 @@
         `;
       } else {
         root.setAttribute('data-theme', 'dark');
-        badgeEl.textContent = 'DARK';
         btnEl.title = 'Appearance: Dark Mode';
         iconEl.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         `;
@@ -1032,13 +1018,11 @@
       const currentQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
       const currentSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
 
-      // Update 2 Overview Cards (Stock Position DEVICES QTY & Product Listed Article)
       document.getElementById('overviewQty').textContent = currentQty.toLocaleString('id-ID');
       document.getElementById('overviewArticle').textContent = currentSku.toLocaleString('id-ID');
       document.getElementById('overviewFilterLabel').innerHTML =
         activeCategory === 'ALL' ? 'All Categories &rsaquo;' : `${activeCategory} &rsaquo;`;
 
-      // Render Capsule Cards (ALL + DESKTOP, LAPTOPS, PHONE, TABLETS, WATCH)
       const capsuleHTML = [
         `<div class="capsule-card ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
           <span>ALL</span>
@@ -1100,25 +1084,18 @@
 
         return `
           <tr class="device-row">
-            <!-- Mobile Meta Baris Atas Kiri: #No + Sub-Kategori + Article -->
             <td class="mobile-only cell-meta-group">
               <span class="col-no">#${idx + 1}</span>
               <span class="${catClass}">${item.subCat}</span>
               <span class="article-mono">${item.article}</span>
             </td>
 
-            <!-- Desktop Kolom Terpisah -->
             <td class="desktop-only col-no">${idx + 1}</td>
             <td class="desktop-only"><span class="${catClass}">${item.subCat}</span></td>
             <td class="desktop-only"><span class="article-mono">${item.article}</span></td>
 
-            <!-- Deskripsi Produk -->
             <td class="cell-desc"><div class="desc-main">${item.description}</div></td>
-
-            <!-- Harga Device -->
             <td class="num price-val cell-price">${priceFormatted}</td>
-
-            <!-- Total Qty -->
             <td class="num cell-qty"><span class="${qtyClass}">${item.qty} QTY</span></td>
           </tr>
         `;
