@@ -8,283 +8,703 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f5f5f7;
-      --card: rgba(255, 255, 255, 0.85);
-      --card-solid: #ffffff;
-      --primary: #1d1d1f;
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --border: rgba(0, 0, 0, 0.08);
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --badge-bg: rgba(0, 113, 227, 0.1);
-      --badge-text: #0066cc;
-      --green-bg: #e8f8ee;
-      --green-text: #15803d;
-      --amber-bg: #fef3c7;
-      --amber-text: #b45309;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --outer-bg: #e4e6eb;
+      --shell-bg: #111216;
+      --sidebar-text: #8e929b;
+      --sidebar-active-bg: #26282e;
+      --sidebar-active-text: #ffffff;
+      --canvas-bg: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #eceef2;
+      --input-bg: #f4f5f7;
+      --text-primary: #141518;
+      --text-secondary: #8c9099;
+      --coral: #f27979;
+      --coral-dark: #e06363;
+      --coral-soft: #fdecec;
+      --coral-soft-text: #e05252;
+      --green-soft: #e7f8e9;
+      --green-soft-text: #22a73d;
+      --bar-default: #141518;
+      --row-border: #f2f3f6;
+      --code-bg: #f4f5f7;
+      --code-text: #141518;
+      --shadow: 0 20px 50px rgba(17, 18, 22, 0.14);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #000000;
-        --card: rgba(28, 28, 30, 0.85);
-        --card-solid: #1c1c1e;
-        --primary: #f5f5f7;
-        --accent: #2997ff;
-        --accent-hover: #40a3ff;
-        --border: rgba(255, 255, 255, 0.12);
-        --text: #f5f5f7;
-        --muted: #98989d;
-        --badge-bg: rgba(41, 151, 255, 0.16);
-        --badge-text: #60a5fa;
-        --green-bg: rgba(34, 197, 94, 0.18);
-        --green-text: #4ade80;
-        --amber-bg: rgba(245, 158, 11, 0.18);
-        --amber-text: #fbbf24;
-        --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+        --outer-bg: #090a0c;
+        --shell-bg: #0d0e11;
+        --sidebar-text: #7e828c;
+        --sidebar-active-bg: #22242a;
+        --sidebar-active-text: #ffffff;
+        --canvas-bg: #16171c;
+        --card-bg: #1c1e24;
+        --card-border: #282b33;
+        --input-bg: #22242c;
+        --text-primary: #f4f5f7;
+        --text-secondary: #8e929c;
+        --coral: #f27979;
+        --coral-dark: #d96262;
+        --coral-soft: rgba(242, 121, 121, 0.16);
+        --coral-soft-text: #ff8f8f;
+        --green-soft: rgba(34, 167, 61, 0.18);
+        --green-soft-text: #4ade80;
+        --bar-default: #2e313b;
+        --row-border: #242730;
+        --code-bg: #252832;
+        --code-text: #e2e8f0;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       }
     }
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
+      background: var(--outer-bg);
+      color: var(--text-primary);
+      padding: 18px;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1180px;
+    /* App Frame Shell (Persis Referensi) */
+    .app-shell {
+      max-width: 1320px;
       margin: 0 auto;
+      background: var(--shell-bg);
+      border-radius: 32px;
+      padding: 12px 12px 12px 0;
+      display: flex;
+      min-height: calc(100vh - 36px);
+      box-shadow: var(--shadow);
     }
 
-    .header {
-      background: var(--card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 18px 24px;
-      border-radius: 16px;
+    /* Left Dark Sidebar */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      padding: 26px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 0 8px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .brand-logo::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .nav-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #565a64;
+      text-transform: uppercase;
+      padding: 0 14px;
+      margin: 18px 0 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--sidebar-text);
+      cursor: pointer;
+      transition: 0.16s ease;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active {
+      background: var(--sidebar-active-bg);
+      color: var(--sidebar-active-text);
+      font-weight: 600;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #c5c8d0;
+    }
+
+    .nav-item.active .nav-count {
+      background: var(--coral);
+      color: #111216;
+    }
+
+    .sidebar-footer {
+      padding: 12px 14px 0;
+      font-size: 11px;
+      color: #565a64;
+      text-align: center;
+    }
+
+    /* Main Rounded Canvas */
+    .main-canvas {
+      flex: 1;
+      background: var(--canvas-bg);
+      border-radius: 26px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-bottom: 18px;
     }
 
-    .header h1 {
+    .title-group .meta-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .title-group h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .header-actions {
+    .top-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
 
-    .meta-badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 8px 14px;
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
+      padding: 9px 16px;
+      min-width: 260px;
     }
 
-    .btn {
-      background: var(--accent);
-      color: #fff;
+    .search-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .search-pill input {
       border: none;
-      padding: 9px 15px;
-      border-radius: 10px;
+      background: transparent;
+      color: var(--text-primary);
       font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+
+    .sort-pill {
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12.5px;
       font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: 0.15s;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* Capsule Cards Row (Interactive Filter Pills) */
+    .capsule-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .capsule-pill {
+      background: var(--input-bg);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .capsule-pill:hover {
+      border-color: var(--coral);
+    }
+
+    .capsule-pill.active {
+      background: var(--coral);
+      color: #111216;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(242, 121, 121, 0.32);
+    }
+
+    .capsule-pill .cap-badge {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .capsule-pill.active .cap-badge {
+      background: #111216;
+      color: #ffffff;
+    }
+
+    /* Manual Drawer */
+    .manual-drawer {
+      display: none;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .manual-drawer.open {
+      display: grid;
+    }
+
+    .drawer-box {
+      background: var(--card-bg);
+      border: 1px dashed var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .drawer-box textarea {
+      width: 100%;
+      height: 54px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      padding: 8px;
+      font-size: 11.5px;
+      resize: none;
+      outline: none;
+    }
+
+    .pill-action-btn {
+      background: #111216;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bento Grid Layout (Persis Struktur KangCokor) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Card 1: Coral Hero Metric Card */
+    .hero-card {
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(242, 121, 121, 0.18);
+    }
+
+    .hero-top {
+      background: var(--coral);
+      color: #141518;
+      padding: 20px 22px 22px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 10px;
+    }
+
+    .hero-number-row {
+      display: flex;
+      align-items: baseline;
       gap: 6px;
     }
 
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: var(--card-solid);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover { opacity: 0.85; }
-
-    /* Drawer Manual Input */
-    .manual-drawer {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-      gap: 14px;
-      grid-template-columns: 1fr 1fr;
-    }
-    .manual-drawer.open { display: grid; }
-    @media (max-width: 768px) { .manual-drawer.open { grid-template-columns: 1fr; } }
-
-    .drop-box {
-      border: 1.5px dashed var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    textarea#pasteArea {
-      width: 100%;
-      height: 64px;
-      background: var(--card-solid);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      resize: none;
-      outline: none;
-      margin-top: 6px;
-    }
-
-    /* Capsule Cards Kategori */
-    .capsule-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .capsule-card {
-      flex: 1 1 145px;
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 12px 20px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .capsule-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .capsule-card.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
-    }
-
-    .capsule-info {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-    }
-
-    .capsule-label {
-      font-size: 11.5px;
+    .hero-unit-prefix {
+      font-size: 18px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      opacity: 0.85;
     }
 
-    .capsule-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .capsule-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
+    .hero-number {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
     }
 
-    .capsule-card.active .capsule-label,
-    .capsule-card.active .capsule-sub,
-    .capsule-card.active .capsule-value {
+    .hero-bottom {
+      background: #111216;
       color: #ffffff;
-    }
-
-    /* Toolbar Search & Sort */
-    .toolbar {
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
     }
 
-    .search-group {
+    .hero-sub-info {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-sub-label {
+      font-size: 11px;
+      color: #8e929b;
+    }
+
+    .hero-sub-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #38d368;
+    }
+
+    .hero-pill-btn {
+      background: #ffffff;
+      color: #111216;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .hero-pill-btn:hover {
+      background: #f0f0f2;
+    }
+
+    /* Card 2: Category Bar Chart Card (Persis Total Visitors Card) */
+    .chart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 22px 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .chart-big-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: 10px;
+      height: 76px;
+    }
+
+    .bar-col {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
-    input[type="text"], select {
-      background: var(--card-solid);
-      color: var(--text);
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .bar-track {
+      width: 100%;
+      max-width: 30px;
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-fill {
+      width: 100%;
+      min-height: 12px;
+      border-radius: 9px;
+      background: var(--bar-default);
+      transition: all 0.22s ease;
+    }
+
+    .bar-col:hover .bar-fill,
+    .bar-col.active .bar-fill {
+      background: var(--coral);
+    }
+
+    .bar-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .bar-col.active .bar-label {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    /* Right Column: Category Toggle Panel (Persis Barber Team Card) */
+    .side-panel-card {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .side-panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .cat-switch-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-switch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--row-border);
+      cursor: pointer;
+    }
+
+    .cat-switch-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .cat-item-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .cat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--coral-soft);
+      color: var(--coral-soft-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-item-name {
       font-size: 13px;
-      outline: none;
+      font-weight: 700;
+      color: var(--text-primary);
     }
 
-    input[type="text"] { min-width: 260px; flex: 1; }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    .cat-item-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green-soft-text);
+    }
 
-    /* Table Listview */
-    .table-wrap {
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    /* iOS-style Switch matching Barber team toggle */
+    .mini-switch {
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      position: relative;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .mini-switch::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #9ca3af;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.2s;
+    }
+
+    .cat-switch-item.active .mini-switch {
+      background: #38c735;
+      border-color: #38c735;
+    }
+
+    .cat-switch-item.active .mini-switch::after {
+      background: #ffffff;
+      left: 18px;
+    }
+
+    /* Main Table Card (Persis Reservation List Card) */
+    .list-card {
+      grid-column: 1 / span 2;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 22px;
       overflow-x: auto;
-      box-shadow: var(--shadow);
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .list-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .list-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     table {
@@ -294,59 +714,27 @@
     }
 
     th {
-      background: rgba(128, 128, 128, 0.05);
       text-align: left;
-      padding: 13px 14px;
+      padding: 10px 10px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--row-border);
       white-space: nowrap;
-      user-select: none;
     }
 
     td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--row-border);
       vertical-align: middle;
     }
 
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(128, 128, 128, 0.04); }
-
-    .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 12px;
-      white-space: nowrap;
+    tr:last-child td {
+      border-bottom: none;
     }
 
-    .cat-pill {
-      background: rgba(128, 128, 128, 0.12);
-      color: var(--text);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .qty-badge {
-      display: inline-block;
-      min-width: 36px;
-      text-align: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: var(--green-bg);
-      color: var(--green-text);
-    }
-
-    .qty-low {
-      background: var(--amber-bg);
-      color: var(--amber-text);
+    tr:hover td {
+      background: rgba(128, 128, 128, 0.03);
     }
 
     .num {
@@ -354,92 +742,288 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .subcat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .article-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .desc-text {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .price-text {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Status Pill Badges (Confirmed Green & Canceled Coral Style) */
+    .qty-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green-soft-text);
+    }
+
+    .qty-pill.low {
+      background: var(--coral-soft);
+      color: var(--coral-soft-text);
+    }
+
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
+      padding: 40px 16px;
+      color: var(--text-secondary);
+      font-size: 13px;
       line-height: 1.6;
     }
 
-    .footer {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--muted);
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .side-panel-card {
+        grid-column: 1 / span 2;
+        grid-row: auto;
+      }
+      .list-card {
+        grid-column: 1 / span 2;
+      }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 10px;
+      }
+      .app-shell {
+        flex-direction: column;
+        padding: 0 10px 10px;
+        border-radius: 26px;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 16px 12px 10px;
+      }
+      .brand {
+        flex-direction: row;
+        margin-bottom: 10px;
+        gap: 10px;
+      }
+      .brand-logo {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 0;
+      }
+      .nav-section-title,
+      .sidebar-footer {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-item {
+        padding: 8px 12px;
+        white-space: nowrap;
+      }
+      .main-canvas {
+        padding: 18px 16px;
+        border-radius: 22px;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-panel-card,
+      .list-card {
+        grid-column: 1;
+      }
+      .search-pill {
+        min-width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
       <div>
-        <h1>Stock Position — DEVICES</h1>
-      </div>
-      <div class="header-actions">
-        <div class="meta-badge" id="reportMeta">Memuat data stok...</div>
-        <button class="btn" id="refreshBtn" onclick="loadStockData(true)">Refresh Data</button>
-        <button class="btn btn-secondary" onclick="toggleManualDrawer()">Manual Input</button>
-      </div>
-    </div>
+        <div class="brand">
+          <div class="brand-logo"></div>
+          <div class="brand-name">DigimapStock.</div>
+        </div>
 
-    <!-- Drawer Opsional Jika Ingin Upload / Paste Manual -->
-    <div class="manual-drawer" id="manualDrawer">
-      <div class="drop-box">
-        <div><b>Upload File Excel (.xlsx)</b></div>
-        <div style="margin: 6px 0 10px;">Gunakan jika ingin cek file lokal secara langsung</div>
-        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden />
-        <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">Pilih File</button>
+        <div class="nav-section-title">MAIN MENU</div>
+        <div class="nav-list" id="sidebarNav"></div>
+
+        <div class="nav-section-title">TOOLS</div>
+        <div class="nav-list">
+          <div class="nav-item" onclick="loadStockData(true)">
+            <div class="nav-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              <span>Refresh Data</span>
+            </div>
+          </div>
+          <div class="nav-item" onclick="toggleManualDrawer()">
+            <div class="nav-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+              <span>Manual Input</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="drop-box">
-        <div><b>Copy-Paste dari Excel Online</b></div>
-        <textarea id="pasteArea" placeholder="Ctrl+A lalu Ctrl+C di Excel Online, lalu tempel (Ctrl+V) di sini..."></textarea>
+
+      <div class="sidebar-footer">made with ❤️ by frans</div>
+    </aside>
+
+    <!-- Main Rounded Content Canvas -->
+    <main class="main-canvas">
+      <!-- Top Header -->
+      <div class="top-bar">
+        <div class="title-group">
+          <div class="meta-sub" id="reportMeta">Memuat informasi toko...</div>
+          <h1>Stock Position — DEVICES</h1>
+        </div>
+
+        <div class="top-controls">
+          <div class="search-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search Article or Deskripsi..." oninput="renderTable()" />
+          </div>
+
+          <select class="sort-pill" id="sortBy" onchange="renderTable()">
+            <option value="subcat_asc">Sort: Sub-Kategori</option>
+            <option value="qty_desc">Sort: Qty Terbanyak</option>
+            <option value="qty_asc">Sort: Qty Tersedikit</option>
+            <option value="article_asc">Sort: Article A–Z</option>
+            <option value="price_desc">Sort: Harga Tertinggi</option>
+          </select>
+
+          <button class="icon-circle-btn" title="Refresh Data" onclick="loadStockData(true)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- Capsule Cards Kategori -->
-    <div class="capsule-grid" id="summaryCards"></div>
+      <!-- Capsule Cards Kategori (Tap/Click untuk Filter Listview) -->
+      <div class="capsule-row" id="capsuleRow"></div>
 
-    <!-- Filter & Pencarian -->
-    <div class="toolbar">
-      <div class="search-group">
-        <input type="text" id="searchInput" placeholder="Cari Article (mis. APPMDH84ID/A) atau Deskripsi Produk (MBA 13.6, IP17, WATCH)..." oninput="renderTable()" />
-        <select id="sortBy" onchange="renderTable()">
-          <option value="subcat_asc">Urutkan: Sub-Kategori &amp; Deskripsi</option>
-          <option value="qty_desc">Urutkan: Total Qty Terbanyak</option>
-          <option value="qty_asc">Urutkan: Total Qty Tersedikit</option>
-          <option value="article_asc">Urutkan: Article (A-Z)</option>
-          <option value="price_desc">Urutkan: Harga Device Tertinggi</option>
-        </select>
+      <!-- Manual Input Drawer -->
+      <div class="manual-drawer" id="manualDrawer">
+        <div class="drawer-box">
+          <div><b>Upload File Excel (.xlsx)</b></div>
+          <div style="margin: 5px 0 8px;">Pilih file laporan stok dari perangkat Anda</div>
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden />
+          <button class="pill-action-btn" onclick="document.getElementById('fileInput').click()">Pilih File Excel</button>
+        </div>
+        <div class="drawer-box">
+          <div><b>Copy-Paste dari Excel Online</b></div>
+          <textarea id="pasteArea" placeholder="Ctrl+A lalu Ctrl+C di Excel Online, tempel (Ctrl+V) di sini..."></textarea>
+        </div>
       </div>
-    </div>
 
-    <!-- Tabel Hasil Listview -->
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>Sub-Kategori</th>
-            <th>Article</th>
-            <th>Deskripsi Produk</th>
-            <th class="num">Harga Device</th>
-            <th class="num">Total Qty</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr>
-            <td colspan="6" class="empty-state">Mengambil data terbaru...</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <!-- Bento Grid (Persis Referensi) -->
+      <div class="bento-grid">
+        <!-- Card 1: Coral Hero Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-label" id="heroCategoryLabel">TOTAL DEVICES</div>
+            <div class="hero-number-row">
+              <span class="hero-unit-prefix">QTY</span>
+              <span class="hero-number" id="heroTotalQty">0</span>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <div class="hero-sub-info">
+              <span class="hero-sub-label">Varian Aktif</span>
+              <span class="hero-sub-val" id="heroSkuCount">0 SKU</span>
+            </div>
+            <button class="hero-pill-btn" onclick="selectCategory('ALL')">Show All</button>
+          </div>
+        </div>
 
-    <div class="footer">made with ❤️ by frans</div>
+        <!-- Card 2: Mini Bar Chart Card -->
+        <div class="chart-card">
+          <div class="card-head">
+            <span class="card-kicker">DEVICES BY CATEGORY</span>
+            <span style="color: var(--text-secondary); font-weight: 700;">•••</span>
+          </div>
+          <div class="chart-big-num" id="chartFocusValue">0</div>
+          <div class="bars-wrap" id="categoryBars"></div>
+        </div>
+
+        <!-- Card 3: Right Panel (Category Switch List) -->
+        <div class="side-panel-card">
+          <h3 class="side-panel-title">Sub-Kategori</h3>
+          <div class="cat-switch-list" id="sideCategoryList"></div>
+        </div>
+
+        <!-- Main Listview Table -->
+        <div class="list-card">
+          <div class="list-header">
+            <h2 id="listTitle">Stock list — ALL DEVICES</h2>
+            <span class="list-meta" id="listCountBadge">0 item</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Sub-Kategori</th>
+                <th>Article</th>
+                <th>Deskripsi Produk</th>
+                <th class="num">Harga Device</th>
+                <th class="num">Total Qty</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="6" class="empty-state">Mengambil data stok terbaru...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
     const LOCAL_SYNCED_XLSX = './data/stock.xlsx';
     const ONEDRIVE_SHARE_URL = 'https://1drv.ms/x/c/732ebcd56105d113/IQCuRSMFfG1lSb-vuQiZjfUqATyuiM9Zgct30gTSrdsmkfU';
+    const ORDERED_CATEGORIES = ['DESKTOP', 'LAPTOPS', 'PHONE', 'TABLETS', 'WATCH'];
 
     let aggregatedItems = [];
     let activeCategory = 'ALL';
@@ -464,10 +1048,7 @@
     }
 
     async function loadStockData(isManualRefresh = false) {
-      const btn = document.getElementById('refreshBtn');
       const meta = document.getElementById('reportMeta');
-      btn.disabled = true;
-      btn.textContent = 'Memuat...';
       if (isManualRefresh) meta.textContent = 'Menyegarkan data...';
 
       const cacheBuster = `?t=${Date.now()}`;
@@ -497,15 +1078,12 @@
           <tr>
             <td colspan="6" class="empty-state">
               File <code>data/stock.xlsx</code> belum tersedia.<br>
-              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> pada tab <b>Actions</b> di GitHub,<br>
-              atau gunakan tombol <b>Manual Input</b> di kanan atas.
+              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> di tab <b>Actions</b>,<br>
+              atau klik <b>Manual Input</b> di menu kiri.
             </td>
           </tr>
         `;
       }
-
-      btn.disabled = false;
-      btn.textContent = 'Refresh Data';
     }
 
     function toggleManualDrawer() {
@@ -562,12 +1140,10 @@
 
     function extractReportDate(row0) {
       if (!row0) return '';
-      // 1. Cari format DD-MM-YYYY pada kolom Report Title (index 8)
       const titleText = String(row0[8] || '');
       const match = titleText.match(/(\d{2}-\d{2}-\d{4})/);
       if (match) return match[1];
 
-      // 2. Fallback dari kolom Date (index 4)
       const rawDate = row0[4];
       if (typeof rawDate === 'number') {
         const parsed = XLSX.SSF.parse_date_code(rawDate);
@@ -622,51 +1198,122 @@
       aggregatedItems = Array.from(map.values());
       document.getElementById('reportMeta').textContent = metaText;
 
-      buildCapsuleCards();
+      updateDashboardUI();
       renderTable();
     }
 
-    function buildCapsuleCards() {
-      const subCatTotals = {};
-      let grandQty = 0;
+    function getCategoryStats() {
+      const stats = {};
+      ORDERED_CATEGORIES.forEach(cat => {
+        stats[cat] = { qty: 0, sku: 0 };
+      });
+
+      let totalQty = 0;
+      let totalSku = aggregatedItems.length;
 
       aggregatedItems.forEach(item => {
-        subCatTotals[item.subCat] = (subCatTotals[item.subCat] || 0) + item.qty;
-        grandQty += item.qty;
+        if (!stats[item.subCat]) {
+          stats[item.subCat] = { qty: 0, sku: 0 };
+        }
+        stats[item.subCat].qty += item.qty;
+        stats[item.subCat].sku += 1;
+        totalQty += item.qty;
       });
 
-      const cardsContainer = document.getElementById('summaryCards');
-      let cardsHTML = `
-        <div class="capsule-card ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
-          <div class="capsule-info">
-            <span class="capsule-label">TOTAL DEVICES</span>
-            <span class="capsule-sub">${aggregatedItems.length} SKU</span>
-          </div>
-          <span class="capsule-value">${grandQty.toLocaleString('id-ID')}</span>
-        </div>
-      `;
-
-      Object.keys(subCatTotals).sort().forEach(cat => {
-        const skuCount = aggregatedItems.filter(i => i.subCat === cat).length;
-        cardsHTML += `
-          <div class="capsule-card ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
-            <div class="capsule-info">
-              <span class="capsule-label">${cat}</span>
-              <span class="capsule-sub">${skuCount} SKU</span>
-            </div>
-            <span class="capsule-value">${subCatTotals[cat].toLocaleString('id-ID')}</span>
-          </div>
-        `;
-      });
-
-      cardsContainer.innerHTML = cardsHTML;
+      return { stats, totalQty, totalSku };
     }
 
     function selectCategory(cat) {
-      // Tap ulang kategori aktif akan kembali menampilkan semua kategori
       activeCategory = (activeCategory === cat && cat !== 'ALL') ? 'ALL' : cat;
-      buildCapsuleCards();
+      updateDashboardUI();
       renderTable();
+    }
+
+    function updateDashboardUI() {
+      const { stats, totalQty, totalSku } = getCategoryStats();
+      const categories = Object.keys(stats);
+
+      // 1. Update Hero Coral Card
+      const activeQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
+      const activeSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
+      document.getElementById('heroCategoryLabel').textContent =
+        activeCategory === 'ALL' ? 'TOTAL DEVICES' : `TOTAL ${activeCategory}`;
+      document.getElementById('heroTotalQty').textContent = activeQty.toLocaleString('id-ID');
+      document.getElementById('heroSkuCount').textContent = `${activeSku} SKU Tersedia`;
+
+      // 2. Update Left Sidebar Navigation
+      const navItems = [
+        { key: 'ALL', label: 'Overview', count: totalQty },
+        ...categories.map(cat => ({
+          key: cat,
+          label: cat.charAt(0) + cat.slice(1).toLowerCase(),
+          count: stats[cat].qty
+        }))
+      ];
+
+      document.getElementById('sidebarNav').innerHTML = navItems.map(item => `
+        <div class="nav-item ${activeCategory === item.key ? 'active' : ''}" onclick="selectCategory('${item.key}')">
+          <div class="nav-left">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>${item.label}</span>
+          </div>
+          <span class="nav-count">${item.count}</span>
+        </div>
+      `).join('');
+
+      // 3. Update Capsule Cards Row
+      const capsuleHTML = [
+        `<div class="capsule-pill ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
+          <span>ALL</span>
+          <span class="cap-badge">${totalQty}</span>
+        </div>`,
+        ...categories.map(cat => `
+          <div class="capsule-pill ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
+            <span>${cat}</span>
+            <span class="cap-badge">${stats[cat].qty}</span>
+          </div>
+        `)
+      ].join('');
+      document.getElementById('capsuleRow').innerHTML = capsuleHTML;
+
+      // 4. Update Mini Bar Chart Card (Persis Total Visitors Card)
+      document.getElementById('chartFocusValue').textContent = activeQty.toLocaleString('id-ID');
+      const maxCatQty = Math.max(...categories.map(c => stats[c].qty), 1);
+      document.getElementById('categoryBars').innerHTML = categories.map(cat => {
+        const heightPct = Math.max(20, Math.round((stats[cat].qty / maxCatQty) * 100));
+        const isActive = activeCategory === cat;
+        return `
+          <div class="bar-col ${isActive ? 'active' : ''}" onclick="selectCategory('${cat}')" title="${cat}: ${stats[cat].qty} unit">
+            <div class="bar-track">
+              <div class="bar-fill" style="height: ${heightPct}%;"></div>
+            </div>
+            <span class="bar-label">${cat.slice(0, 6)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 5. Update Right Side Category Switch Panel (Persis Barber Team Card)
+      document.getElementById('sideCategoryList').innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        const shortCode = cat.slice(0, 2);
+        return `
+          <div class="cat-switch-item ${isActive ? 'active' : ''}" onclick="selectCategory('${cat}')">
+            <div class="cat-item-left">
+              <div class="cat-avatar">${shortCode}</div>
+              <div>
+                <div class="cat-item-name">${cat}</div>
+                <div class="cat-item-sub">${stats[cat].qty} Unit • ${stats[cat].sku} SKU</div>
+              </div>
+            </div>
+            <div class="mini-switch"></div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderTable() {
@@ -692,21 +1339,27 @@
         return a.subCat.localeCompare(b.subCat) || a.description.localeCompare(b.description);
       });
 
+      const totalFilteredQty = filtered.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('listTitle').textContent =
+        activeCategory === 'ALL' ? 'Stock list — ALL DEVICES' : `Stock list — ${activeCategory}`;
+      document.getElementById('listCountBadge').textContent =
+        `${filtered.length} SKU • ${totalFilteredQty} Unit`;
+
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada item <b>${activeCategory === 'ALL' ? 'DEVICES' : activeCategory}</b> yang cocok dengan pencarian "<b>${keyword}</b>".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada item <b>${activeCategory}</b> yang cocok dengan pencarian "<b>${keyword}</b>".</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((item, idx) => {
-        const qtyClass = item.qty <= 2 ? 'qty-badge qty-low' : 'qty-badge';
+        const lowClass = item.qty <= 2 ? 'low' : '';
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td><span class="cat-pill">${item.subCat}</span></td>
-            <td><span class="code-pill">${item.article}</span></td>
-            <td><b>${item.description}</b></td>
-            <td class="num">Rp ${item.price.toLocaleString('id-ID')}</td>
-            <td class="num"><span class="${qtyClass}">${item.qty}</span></td>
+            <td><span class="subcat-label">${item.subCat}</span></td>
+            <td><span class="article-code">${item.article}</span></td>
+            <td><span class="desc-text">${item.description}</span></td>
+            <td class="num price-text">Rp ${item.price.toLocaleString('id-ID')}</td>
+            <td class="num"><span class="qty-pill ${lowClass}">${item.qty}</span></td>
           </tr>
         `;
       }).join('');
