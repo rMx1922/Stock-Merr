@@ -2,8 +2,8 @@ name: Sync OneDrive Stock
 
 on:
   schedule:
-    # Jalan otomatis setiap 10 menit
-    - cron: '*/10 * * * *'
+    # Jalan otomatis setiap 15 menit
+    - cron: '*/15 * * * *'
   workflow_dispatch: # Bisa dijalankan manual kapan saja lewat tombol "Run workflow"
 
 permissions:
@@ -26,30 +26,80 @@ jobs:
           pip install requests
           python - << 'EOF'
           import os, base64, requests
+          from urllib.parse import urlparse, parse_qs
 
           share_url = "https://1drv.ms/x/c/732ebcd56105d113/IQCuRSMFfG1lSb-vuQiZjfUqATyuiM9Zgct30gTSrdsmkfU"
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          })
 
-          # Encode ke OneDrive Shares API (u!base64url)
-          b64 = base64.urlsafe_b64encode(share_url.encode("utf-8")).decode("utf-8").rstrip("=")
-          api_url = f"https://api.onedrive.com/v1.0/shares/u!{b64}/root/content"
-          direct_url = f"{share_url}?download=1"
-
-          headers = {"User-Agent": "Mozilla/5.0"}
           os.makedirs("data", exist_ok=True)
           out_path = "data/stock.xlsx"
-
           downloaded = False
-          for url in [api_url, direct_url]:
-              r = requests.get(url, headers=headers, allow_redirects=True, timeout=30)
+
+          # 1. Ikuti redirect dari link 1drv.ms/x/c/... untuk mendapatkan parameter redeem / resid
+          resp = session.get(share_url, allow_redirects=True, timeout=30)
+          final_url = resp.url
+          print("Redirected URL:", final_url)
+
+          parsed = urlparse(final_url)
+          params = parse_qs(parsed.query)
+          redeem = params.get("redeem", [""])[0]
+          resid = params.get("resid", params.get("id", [""]))[0]
+          cid = params.get("cid", [""])[0]
+          authkey = params.get("authkey", [""])[0]
+
+          # 2. Alur OneDrive Personal baru (menggunakan parameter redeem + Badger Token)
+          if redeem:
+              badger_res = session.post(
+                  "https://api-badgerp.svc.ms/v1.0/token",
+                  headers={"AppId": "1141147648", "Content-Type": "application/json"},
+                  json={"appId": "5cbed6ac-a083-4e14-b191-b4ba07653de2"},
+                  timeout=30
+              )
+              badger_res.raise_for_status()
+              badger_token = badger_res.json()["token"]
+
+              auth_headers = {
+                  "Authorization": f"Badger {badger_token}",
+                  "Prefer": "autoredeem"
+              }
+
+              endpoints = [
+                  f"https://my.microsoftpersonalcontent.com/_api/v2.0/shares/u!{redeem}/driveitem",
+                  f"https://api.onedrive.com/v1.0/shares/u!{redeem}/driveItem"
+              ]
+
+              for ep in endpoints:
+                  meta_res = session.get(ep, headers=auth_headers, timeout=30)
+                  print(f"Cek endpoint {ep} -> HTTP {meta_res.status_code}")
+                  if meta_res.status_code == 200:
+                      meta_json = meta_res.json()
+                      dl_url = meta_json.get("@content.downloadUrl") or meta_json.get("@microsoft.graph.downloadUrl")
+                      if dl_url:
+                          file_res = session.get(dl_url, timeout=60)
+                          if file_res.status_code == 200 and file_res.content[:2] == b"PK":
+                              with open(out_path, "wb") as f:
+                                  f.write(file_res.content)
+                              print(f"Berhasil mengunduh file valid ({len(file_res.content)} bytes)")
+                              downloaded = True
+                              break
+
+          # 3. Fallback jika menggunakan format lama (cid + resid + authkey)
+          if not downloaded and cid and resid:
+              api_url = f"https://api.onedrive.com/v1.0/drives/{cid}/items/{resid}/content"
+              if authkey:
+                  api_url += f"?authkey={authkey}"
+              r = session.get(api_url, allow_redirects=True, timeout=30)
               if r.status_code == 200 and r.content[:2] == b"PK":
                   with open(out_path, "wb") as f:
                       f.write(r.content)
-                  print(f"Berhasil mengunduh file valid ({len(r.content)} bytes) dari {url}")
+                  print(f"Berhasil mengunduh via fallback ({len(r.content)} bytes)")
                   downloaded = True
-                  break
 
           if not downloaded:
-              raise RuntimeError("Gagal mengunduh file .xlsx valid dari OneDrive. Pastikan link berstatus 'Anyone with the link can view'.")
+              raise RuntimeError(f"Gagal mengunduh file .xlsx valid. Final URL: {final_url}")
           EOF
 
       - name: Commit and push updated stock.xlsx
