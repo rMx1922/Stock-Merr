@@ -60,8 +60,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       background: var(--outer-bg);
       color: var(--text-primary);
       min-height: 100vh;
@@ -70,6 +73,7 @@
 
     .app-container {
       max-width: 960px;
+      width: 100%;
       margin: 0 auto;
       background: var(--app-bg);
       min-height: 100vh;
@@ -78,11 +82,11 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
     }
 
-    /* Deep Teal Top Header (Persis Referensi) */
+    /* Deep Teal Top Header */
     .teal-header {
       background: linear-gradient(160deg, var(--header-teal) 0%, var(--header-teal-dark) 100%);
       color: #ffffff;
-      padding: 28px 24px 78px;
+      padding: 26px 20px 76px;
       position: relative;
     }
 
@@ -95,14 +99,14 @@
 
     .header-title {
       margin: 0;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
     .more-btn {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border: none;
       color: #ffffff;
       width: 36px;
@@ -115,28 +119,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: 0.15s;
     }
 
     .more-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     /* Overlapping White Hero Card ("Stock Levels") */
     .main-body {
-      padding: 0 20px 32px;
-      margin-top: -54px;
+      padding: 0 16px 28px;
+      margin-top: -52px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+      width: 100%;
     }
 
     .hero-stock-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       box-shadow: var(--card-shadow);
     }
 
@@ -145,18 +151,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-kicker {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
     }
 
     .hero-updated {
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
       text-align: right;
     }
@@ -166,7 +172,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-primary);
-      margin: 2px 0 18px;
+      margin: 2px 0 16px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -176,8 +182,8 @@
       color: var(--cta-dark-text);
       border: none;
       border-radius: 999px;
-      padding: 14px 20px;
-      font-size: 14.5px;
+      padding: 13px 20px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: 0.16s ease;
@@ -189,7 +195,6 @@
 
     .cta-pill-btn:hover {
       opacity: 0.92;
-      transform: translateY(-1px);
     }
 
     .cta-pill-btn:disabled {
@@ -197,9 +202,9 @@
       cursor: not-allowed;
     }
 
-    /* Second Section: Product Listed (Persis Referensi) */
+    /* Second Section: Product Listed */
     .listed-section {
-      padding: 4px 2px 14px;
+      padding: 2px 2px 12px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -208,14 +213,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .listed-label {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -234,35 +239,32 @@
     }
 
     .listed-count {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Capsule Cards Row (DESKTOP, LAPTOPS, PHONE, TABLETS, WATCH) */
-    .capsule-scroll {
+    /* Capsule Cards Row (Wrap rapi di mobile tanpa memicu page overflow) */
+    .capsule-wrap {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0 4px;
-      scrollbar-width: none;
+      width: 100%;
     }
-    .capsule-scroll::-webkit-scrollbar { display: none; }
 
     .capsule-card {
-      flex: 0 0 auto;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 12.5px;
+      padding: 8px 14px;
+      font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       transition: all 0.16s ease;
       user-select: none;
@@ -277,14 +279,14 @@
       background: var(--header-teal);
       border-color: var(--header-teal);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(33, 93, 84, 0.25);
+      box-shadow: 0 5px 14px rgba(33, 93, 84, 0.25);
     }
 
     .capsule-qty {
       background: rgba(128, 128, 128, 0.14);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -294,7 +296,7 @@
       color: #ffffff;
     }
 
-    /* Manual Drawer (Muncul saat tap tombol •••) */
+    /* Manual Input Drawer */
     .manual-drawer {
       display: none;
       background: var(--surface-subtle);
@@ -347,20 +349,21 @@
     .search-sort-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
+      width: 100%;
     }
 
     .search-box {
-      flex: 1;
-      min-width: 230px;
+      flex: 1 1 220px;
       display: flex;
       align-items: center;
       gap: 8px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 14px;
+      min-width: 0;
     }
 
     .search-box svg {
@@ -376,22 +379,25 @@
       color: var(--text-primary);
       font-size: 13.5px;
       width: 100%;
+      min-width: 0;
       outline: none;
     }
 
     .sort-select {
+      flex: 1 1 auto;
       background: var(--surface-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-size: 13px;
       font-weight: 600;
       outline: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
-    /* Orders / Stock List Section Header */
+    /* Section Header */
     .list-section-head {
       display: flex;
       justify-content: space-between;
@@ -410,16 +416,15 @@
       background: none;
       border: none;
       color: var(--accent-green);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 4px 2px;
     }
 
-    /* Listview Table (Clean & Responsive) */
+    /* Desktop Table View (> 680px) */
     .table-container {
       width: 100%;
-      overflow-x: auto;
     }
 
     table {
@@ -486,6 +491,7 @@
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.35;
+      word-break: break-word;
     }
 
     .price-val {
@@ -494,7 +500,6 @@
       white-space: nowrap;
     }
 
-    /* Status Pill Badges persis "Shipping" & "Pending" di screenshot */
     .qty-status-pill {
       display: inline-block;
       min-width: 48px;
@@ -523,6 +528,113 @@
       color: var(--text-secondary);
       font-size: 13.5px;
       line-height: 1.6;
+    }
+
+    /* ============================================================
+       MOBILE ADAPTIVE LISTVIEW (<= 680px): TANPA SCROLL SAMPING
+       Semua 6 kolom tampil utuh dalam 1 tampilan vertikal per item
+       ============================================================ */
+    @media (max-width: 680px) {
+      .teal-header {
+        padding: 22px 16px 70px;
+      }
+      .header-title {
+        font-size: 22px;
+      }
+      .main-body {
+        padding: 0 14px 24px;
+        margin-top: -48px;
+        gap: 14px;
+      }
+      .hero-stock-card {
+        padding: 16px 18px;
+        border-radius: 20px;
+      }
+      .hero-big-number {
+        font-size: 30px;
+        margin-bottom: 14px;
+      }
+      .sort-select {
+        width: 100%;
+      }
+
+      /* Sembunyikan header tabel & ubah setiap baris jadi kartu vertikal 2-kolom */
+      table, tbody {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+
+      tr.device-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "meta price"
+          "desc qty";
+        column-gap: 12px;
+        row-gap: 6px;
+        padding: 14px 2px;
+        border-bottom: 1px solid var(--border);
+        align-items: start;
+      }
+
+      tr.device-row:last-child {
+        border-bottom: none;
+      }
+
+      tr.device-row td {
+        display: block;
+        padding: 0;
+        border: none;
+        background: transparent !important;
+      }
+
+      /* Gabungkan No, Sub-Kategori & Article di baris atas kiri */
+      td.cell-meta-group {
+        grid-area: meta;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      td.cell-desc {
+        grid-area: desc;
+      }
+
+      td.cell-price {
+        grid-area: price;
+        text-align: right;
+        font-size: 13.5px;
+      }
+
+      td.cell-qty {
+        grid-area: qty;
+        text-align: right;
+        align-self: end;
+      }
+
+      /* Sembunyikan sel desktop terpisah agar tidak duplikat */
+      td.desktop-only {
+        display: none !important;
+      }
+
+      .desc-main {
+        font-size: 13.5px;
+      }
+      .qty-status-pill {
+        min-width: 58px;
+        padding: 4px 10px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 681px) {
+      td.mobile-only {
+        display: none !important;
+      }
     }
 
     .footer {
@@ -572,9 +684,9 @@
       </section>
 
       <!-- Capsule Cards Kategori (Tap/Click untuk Filter Listview) -->
-      <div class="capsule-scroll" id="capsuleCards"></div>
+      <div class="capsule-wrap" id="capsuleCards"></div>
 
-      <!-- Manual Input Drawer (Tersembunyi, buka via tombol ••• atau + Input Manual) -->
+      <!-- Manual Input Drawer -->
       <div class="manual-drawer" id="manualDrawer">
         <div class="drawer-box">
           <div><b>Upload File Excel (.xlsx)</b></div>
@@ -852,7 +964,6 @@
       const currentQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
       const currentSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
 
-      // Update Hero Card & Product Listed
       document.getElementById('heroKicker').textContent =
         activeCategory === 'ALL' ? 'Stock Levels' : `Stock Levels • ${activeCategory}`;
       document.getElementById('heroTotalQty').textContent = currentQty.toLocaleString('id-ID');
@@ -860,7 +971,6 @@
       document.getElementById('subMetaRight').innerHTML =
         activeCategory === 'ALL' ? 'All Categories &rsaquo;' : `${activeCategory} &rsaquo;`;
 
-      // Render Capsule Cards (ALL + DESKTOP, LAPTOPS, PHONE, TABLETS, WATCH)
       const capsuleHTML = [
         `<div class="capsule-card ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
           <span>ALL</span>
@@ -913,14 +1023,30 @@
         if (item.qty >= 5) badgeClass += ' high';
         else if (item.qty <= 2) badgeClass += ' low';
 
+        const priceFormatted = `Rp ${item.price.toLocaleString('id-ID')}`;
+
         return `
-          <tr>
-            <td class="col-no">${idx + 1}</td>
-            <td><span class="subcat-chip">${item.subCat}</span></td>
-            <td><span class="article-mono">${item.article}</span></td>
-            <td><div class="desc-main">${item.description}</div></td>
-            <td class="num price-val">Rp ${item.price.toLocaleString('id-ID')}</td>
-            <td class="num"><span class="${badgeClass}">${item.qty}</span></td>
+          <tr class="device-row">
+            <!-- Sel Khusus Mobile (Baris Atas Kiri: #No + Sub-Kategori + Article) -->
+            <td class="mobile-only cell-meta-group">
+              <span class="col-no">#${idx + 1}</span>
+              <span class="subcat-chip">${item.subCat}</span>
+              <span class="article-mono">${item.article}</span>
+            </td>
+
+            <!-- Sel Desktop Terpisah -->
+            <td class="desktop-only col-no">${idx + 1}</td>
+            <td class="desktop-only"><span class="subcat-chip">${item.subCat}</span></td>
+            <td class="desktop-only"><span class="article-mono">${item.article}</span></td>
+
+            <!-- Deskripsi Produk (Tampil di Desktop & Mobile) -->
+            <td class="cell-desc"><div class="desc-main">${item.description}</div></td>
+
+            <!-- Harga Device (Tampil di Desktop & Kanan Atas Mobile) -->
+            <td class="num price-val cell-price">${priceFormatted}</td>
+
+            <!-- Total Qty (Tampil di Desktop & Kanan Bawah Mobile) -->
+            <td class="num cell-qty"><span class="${badgeClass}">${item.qty} unit</span></td>
           </tr>
         `;
       }).join('');
