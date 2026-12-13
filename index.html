@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Stock Position — DEVICES</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
@@ -42,7 +43,7 @@
         --green-text: #4ade80;
         --amber-bg: rgba(245, 158, 11, 0.18);
         --amber-text: #fbbf24;
-        --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -70,7 +71,7 @@
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 20px 24px;
+      padding: 18px 24px;
       border-radius: 16px;
       display: flex;
       flex-wrap: wrap;
@@ -87,12 +88,6 @@
       letter-spacing: -0.02em;
     }
 
-    .header p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -104,10 +99,10 @@
       background: var(--badge-bg);
       color: var(--badge-text);
       padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.4;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     .btn {
@@ -136,7 +131,7 @@
 
     .btn-secondary:hover { opacity: 0.85; }
 
-    /* Panel Fallback Manual (Tersembunyi secara default) */
+    /* Drawer Manual Input */
     .manual-drawer {
       display: none;
       background: var(--card);
@@ -173,50 +168,79 @@
       margin-top: 6px;
     }
 
-    .summary-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 12px;
+    /* Capsule Cards Kategori */
+    .capsule-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 18px;
     }
 
-    .stat-card {
+    .capsule-card {
+      flex: 1 1 145px;
       background: var(--card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 999px;
+      padding: 12px 20px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.18s ease;
       box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .stat-card:hover, .stat-card.active {
+    .capsule-card:hover {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.2);
+      transform: translateY(-1px);
     }
 
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
+    .capsule-card.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+    }
+
+    .capsule-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .capsule-label {
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 700;
-      margin: 4px 0 2px;
-      color: var(--primary);
-    }
-
-    .stat-sub {
-      font-size: 12px;
       color: var(--muted);
     }
 
+    .capsule-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .capsule-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .capsule-card.active .capsule-label,
+    .capsule-card.active .capsule-sub,
+    .capsule-card.active .capsule-value {
+      color: #ffffff;
+    }
+
+    /* Toolbar Search & Sort */
     .toolbar {
       background: var(--card);
       backdrop-filter: blur(16px);
@@ -252,6 +276,7 @@
     input[type="text"] { min-width: 260px; flex: 1; }
     input[type="text"]:focus, select:focus { border-color: var(--accent); }
 
+    /* Table Listview */
     .table-wrap {
       background: var(--card);
       backdrop-filter: blur(16px);
@@ -349,7 +374,6 @@
     <div class="header">
       <div>
         <h1>Stock Position — DEVICES</h1>
-        <p>Sinkronisasi otomatis dari OneDrive Excel via GitHub</p>
       </div>
       <div class="header-actions">
         <div class="meta-badge" id="reportMeta">Memuat data stok...</div>
@@ -372,16 +396,13 @@
       </div>
     </div>
 
-    <!-- Kartu Ringkasan Sub-Kategori -->
-    <div class="summary-cards" id="summaryCards"></div>
+    <!-- Capsule Cards Kategori -->
+    <div class="capsule-grid" id="summaryCards"></div>
 
     <!-- Filter & Pencarian -->
     <div class="toolbar">
       <div class="search-group">
         <input type="text" id="searchInput" placeholder="Cari Article (mis. APPMDH84ID/A) atau Deskripsi Produk (MBA 13.6, IP17, WATCH)..." oninput="renderTable()" />
-        <select id="subCatFilter" onchange="renderTable()">
-          <option value="ALL">Semua Sub-Kategori</option>
-        </select>
         <select id="sortBy" onchange="renderTable()">
           <option value="subcat_asc">Urutkan: Sub-Kategori &amp; Deskripsi</option>
           <option value="qty_desc">Urutkan: Total Qty Terbanyak</option>
@@ -392,7 +413,7 @@
       </div>
     </div>
 
-    <!-- Tabel Hasil -->
+    <!-- Tabel Hasil Listview -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -407,7 +428,7 @@
         </thead>
         <tbody id="tableBody">
           <tr>
-            <td colspan="6" class="empty-state">Mengambil data terbaru dari repository &amp; OneDrive...</td>
+            <td colspan="6" class="empty-state">Mengambil data terbaru...</td>
           </tr>
         </tbody>
       </table>
@@ -417,14 +438,12 @@
   </div>
 
   <script>
-    // Konfigurasi Sumber Data
     const LOCAL_SYNCED_XLSX = './data/stock.xlsx';
     const ONEDRIVE_SHARE_URL = 'https://1drv.ms/x/c/732ebcd56105d113/IQCuRSMFfG1lSb-vuQiZjfUqATyuiM9Zgct30gTSrdsmkfU';
 
     let aggregatedItems = [];
-    let activeSubCatCard = 'ALL';
+    let activeCategory = 'ALL';
 
-    // Encode URL OneDrive ke format Shares API (u!base64url)
     function toOneDriveApiUrl(shareUrl) {
       const b64 = btoa(unescape(encodeURIComponent(shareUrl)))
         .replace(/=+$/, '')
@@ -437,7 +456,6 @@
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = await res.arrayBuffer();
-      // Validasi magic bytes ZIP (.xlsx diawali 'PK' = 0x50 0x4B)
       const header = new Uint8Array(buf.slice(0, 2));
       if (header[0] !== 0x50 || header[1] !== 0x4B) {
         throw new Error('Respons bukan file .xlsx valid');
@@ -454,8 +472,8 @@
 
       const cacheBuster = `?t=${Date.now()}`;
       const sources = [
-        { url: `${LOCAL_SYNCED_XLSX}${cacheBuster}`, label: 'GitHub Auto-Sync (OneDrive)' },
-        { url: toOneDriveApiUrl(ONEDRIVE_SHARE_URL), label: 'OneDrive Direct API' }
+        { url: `${LOCAL_SYNCED_XLSX}${cacheBuster}`, label: 'GitHub Auto-Sync' },
+        { url: toOneDriveApiUrl(ONEDRIVE_SHARE_URL), label: 'OneDrive Direct' }
       ];
 
       let loaded = false;
@@ -474,12 +492,12 @@
       }
 
       if (!loaded) {
-        meta.textContent = 'Menunggu sinkronisasi GitHub Actions';
+        meta.textContent = 'Menunggu sinkronisasi data';
         document.getElementById('tableBody').innerHTML = `
           <tr>
             <td colspan="6" class="empty-state">
-              File <code>data/stock.xlsx</code> belum tersedia di repository.<br>
-              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> sekali pada tab <b>Actions</b> di GitHub,<br>
+              File <code>data/stock.xlsx</code> belum tersedia.<br>
+              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> pada tab <b>Actions</b> di GitHub,<br>
               atau gunakan tombol <b>Manual Input</b> di kanan atas.
             </td>
           </tr>
@@ -494,7 +512,6 @@
       document.getElementById('manualDrawer').classList.toggle('open');
     }
 
-    // Manual File Upload
     document.getElementById('fileInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -503,23 +520,21 @@
         const workbook = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
         const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-        processRows(rows, `File Lokal (${file.name})`);
+        processRows(rows, file.name);
       };
       reader.readAsArrayBuffer(file);
     });
 
-    // Manual Copy-Paste dari Excel Online
     document.getElementById('pasteArea').addEventListener('paste', (e) => {
       setTimeout(() => {
         const text = e.target.value.trim();
         if (!text) return;
         const rows = text.split(/\r?\n/).map(line => line.split('\t'));
-        processRows(rows, 'Paste Excel Online');
+        processRows(rows, 'Excel Online');
         e.target.value = '';
       }, 50);
     });
 
-    // Pemisahan Kolom E: sebelum dan sesudah " / " pertama
     function splitArticleAndDesc(rawColE) {
       const str = String(rawColE || '').trim();
       const idx = str.indexOf(' / ');
@@ -545,14 +560,37 @@
       return parseFloat(cleaned) || 0;
     }
 
-    function processRows(rows, sourceLabel) {
+    function extractReportDate(row0) {
+      if (!row0) return '';
+      // 1. Cari format DD-MM-YYYY pada kolom Report Title (index 8)
+      const titleText = String(row0[8] || '');
+      const match = titleText.match(/(\d{2}-\d{2}-\d{4})/);
+      if (match) return match[1];
+
+      // 2. Fallback dari kolom Date (index 4)
+      const rawDate = row0[4];
+      if (typeof rawDate === 'number') {
+        const parsed = XLSX.SSF.parse_date_code(rawDate);
+        if (parsed) {
+          const dd = String(parsed.d).padStart(2, '0');
+          const mm = String(parsed.m).padStart(2, '0');
+          return `${dd}-${mm}-${parsed.y}`;
+        }
+      }
+      const strDate = String(rawDate || '').trim();
+      const isoMatch = strDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+      return strDate;
+    }
+
+    function processRows(rows, fallbackLabel) {
       if (!rows || rows.length === 0) return;
 
-      let storeInfo = '';
+      let metaText = fallbackLabel;
       if (rows[0] && String(rows[0][0]).toLowerCase().includes('store')) {
-        const storeName = rows[0][1] || '';
-        const reportTitle = rows[0][8] || '';
-        storeInfo = `${storeName} • ${reportTitle}`;
+        const storeName = String(rows[0][1] || '').trim();
+        const reportDate = extractReportDate(rows[0]);
+        metaText = [storeName, reportDate].filter(Boolean).join(' • ');
       }
 
       const map = new Map();
@@ -561,7 +599,7 @@
         const colC = String(row[2] || '').trim().toUpperCase();
         if (colC !== 'DEVICES') return;
 
-        const subCat = String(row[3] || '').trim() || 'OTHER';
+        const subCat = String(row[3] || '').trim().toUpperCase() || 'OTHER';
         const { article, description } = splitArticleAndDesc(row[4]);
         const price = parseNumber(row[6]);
         const qty = parseNumber(row[7]);
@@ -582,16 +620,13 @@
       });
 
       aggregatedItems = Array.from(map.values());
+      document.getElementById('reportMeta').textContent = metaText;
 
-      const totalUnits = aggregatedItems.reduce((acc, item) => acc + item.qty, 0);
-      document.getElementById('reportMeta').innerHTML =
-        `${storeInfo ? storeInfo + '<br>' : ''}${sourceLabel} • <b>${aggregatedItems.length} SKU</b> • Total: <b>${totalUnits.toLocaleString('id-ID')} Unit</b>`;
-
-      buildSummaryAndFilters();
+      buildCapsuleCards();
       renderTable();
     }
 
-    function buildSummaryAndFilters() {
+    function buildCapsuleCards() {
       const subCatTotals = {};
       let grandQty = 0;
 
@@ -600,31 +635,26 @@
         grandQty += item.qty;
       });
 
-      const select = document.getElementById('subCatFilter');
-      select.innerHTML = `<option value="ALL">Semua Sub-Kategori (${grandQty} unit)</option>`;
-      Object.keys(subCatTotals).sort().forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = `${cat} (${subCatTotals[cat]} unit)`;
-        select.appendChild(opt);
-      });
-
       const cardsContainer = document.getElementById('summaryCards');
       let cardsHTML = `
-        <div class="stat-card ${activeSubCatCard === 'ALL' ? 'active' : ''}" onclick="selectSubCatCard('ALL')">
-          <div class="stat-label">TOTAL DEVICES</div>
-          <div class="stat-value">${grandQty.toLocaleString('id-ID')}</div>
-          <div class="stat-sub">${aggregatedItems.length} SKU unik</div>
+        <div class="capsule-card ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
+          <div class="capsule-info">
+            <span class="capsule-label">TOTAL DEVICES</span>
+            <span class="capsule-sub">${aggregatedItems.length} SKU</span>
+          </div>
+          <span class="capsule-value">${grandQty.toLocaleString('id-ID')}</span>
         </div>
       `;
 
       Object.keys(subCatTotals).sort().forEach(cat => {
         const skuCount = aggregatedItems.filter(i => i.subCat === cat).length;
         cardsHTML += `
-          <div class="stat-card ${activeSubCatCard === cat ? 'active' : ''}" onclick="selectSubCatCard('${cat}')">
-            <div class="stat-label">${cat}</div>
-            <div class="stat-value">${subCatTotals[cat].toLocaleString('id-ID')}</div>
-            <div class="stat-sub">${skuCount} SKU unik</div>
+          <div class="capsule-card ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
+            <div class="capsule-info">
+              <span class="capsule-label">${cat}</span>
+              <span class="capsule-sub">${skuCount} SKU</span>
+            </div>
+            <span class="capsule-value">${subCatTotals[cat].toLocaleString('id-ID')}</span>
           </div>
         `;
       });
@@ -632,10 +662,10 @@
       cardsContainer.innerHTML = cardsHTML;
     }
 
-    function selectSubCatCard(cat) {
-      activeSubCatCard = cat;
-      document.getElementById('subCatFilter').value = cat;
-      buildSummaryAndFilters();
+    function selectCategory(cat) {
+      // Tap ulang kategori aktif akan kembali menampilkan semua kategori
+      activeCategory = (activeCategory === cat && cat !== 'ALL') ? 'ALL' : cat;
+      buildCapsuleCards();
       renderTable();
     }
 
@@ -644,13 +674,10 @@
       if (aggregatedItems.length === 0) return;
 
       const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
-      const subCat = document.getElementById('subCatFilter').value;
       const sortBy = document.getElementById('sortBy').value;
 
-      activeSubCatCard = subCat;
-
       let filtered = aggregatedItems.filter(item => {
-        const matchCat = subCat === 'ALL' || item.subCat === subCat;
+        const matchCat = activeCategory === 'ALL' || item.subCat === activeCategory;
         const matchKey = !keyword ||
           item.article.toLowerCase().includes(keyword) ||
           item.description.toLowerCase().includes(keyword);
@@ -666,7 +693,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada item DEVICES yang cocok dengan pencarian "<b>${keyword}</b>".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada item <b>${activeCategory === 'ALL' ? 'DEVICES' : activeCategory}</b> yang cocok dengan pencarian "<b>${keyword}</b>".</td></tr>`;
         return;
       }
 
