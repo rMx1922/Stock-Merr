@@ -8,54 +8,50 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --outer-bg: #e4e6eb;
-      --shell-bg: #111216;
-      --sidebar-text: #8e929b;
-      --sidebar-active-bg: #26282e;
-      --sidebar-active-text: #ffffff;
-      --canvas-bg: #ffffff;
-      --card-bg: #ffffff;
-      --card-border: #eceef2;
-      --input-bg: #f4f5f7;
-      --text-primary: #141518;
-      --text-secondary: #8c9099;
-      --coral: #f27979;
-      --coral-dark: #e06363;
-      --coral-soft: #fdecec;
-      --coral-soft-text: #e05252;
-      --green-soft: #e7f8e9;
-      --green-soft-text: #22a73d;
-      --bar-default: #141518;
-      --row-border: #f2f3f6;
-      --code-bg: #f4f5f7;
-      --code-text: #141518;
-      --shadow: 0 20px 50px rgba(17, 18, 22, 0.14);
+      --outer-bg: #eef1f3;
+      --app-bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f6f8f9;
+      --header-teal: #215d54;
+      --header-teal-dark: #184740;
+      --cta-dark: #0d111e;
+      --cta-dark-text: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --border: #edf0f3;
+      --accent-green: #22a73d;
+      --pill-green-bg: #eaf8ee;
+      --pill-green-text: #1c9c38;
+      --pill-blue-bg: #e8f3fe;
+      --pill-blue-text: #1d75d8;
+      --pill-amber-bg: #fef5e6;
+      --pill-amber-text: #d97706;
+      --card-shadow: 0 10px 30px rgba(13, 17, 30, 0.07);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --outer-bg: #090a0c;
-        --shell-bg: #0d0e11;
-        --sidebar-text: #7e828c;
-        --sidebar-active-bg: #22242a;
-        --sidebar-active-text: #ffffff;
-        --canvas-bg: #16171c;
-        --card-bg: #1c1e24;
-        --card-border: #282b33;
-        --input-bg: #22242c;
-        --text-primary: #f4f5f7;
-        --text-secondary: #8e929c;
-        --coral: #f27979;
-        --coral-dark: #d96262;
-        --coral-soft: rgba(242, 121, 121, 0.16);
-        --coral-soft-text: #ff8f8f;
-        --green-soft: rgba(34, 167, 61, 0.18);
-        --green-soft-text: #4ade80;
-        --bar-default: #2e313b;
-        --row-border: #242730;
-        --code-bg: #252832;
-        --code-text: #e2e8f0;
-        --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        --outer-bg: #090b0e;
+        --app-bg: #12151a;
+        --surface: #1a1e26;
+        --surface-subtle: #222731;
+        --header-teal: #1b4d46;
+        --header-teal-dark: #133833;
+        --cta-dark: #2563eb;
+        --cta-dark-text: #ffffff;
+        --text-primary: #f3f4f6;
+        --text-secondary: #9ca3af;
+        --text-muted: #6b7280;
+        --border: #262b36;
+        --accent-green: #4ade80;
+        --pill-green-bg: rgba(34, 197, 94, 0.16);
+        --pill-green-text: #4ade80;
+        --pill-blue-bg: rgba(59, 130, 246, 0.18);
+        --pill-blue-text: #60a5fa;
+        --pill-amber-bg: rgba(245, 158, 11, 0.18);
+        --pill-amber-text: #fbbf24;
+        --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -68,258 +64,200 @@
       margin: 0;
       background: var(--outer-bg);
       color: var(--text-primary);
-      padding: 18px;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* App Frame Shell (Persis Referensi) */
-    .app-shell {
-      max-width: 1320px;
+    .app-container {
+      max-width: 960px;
       margin: 0 auto;
-      background: var(--shell-bg);
-      border-radius: 32px;
-      padding: 12px 12px 12px 0;
-      display: flex;
-      min-height: calc(100vh - 36px);
-      box-shadow: var(--shadow);
-    }
-
-    /* Left Dark Sidebar */
-    .sidebar {
-      width: 220px;
-      flex-shrink: 0;
-      padding: 26px 16px;
+      background: var(--app-bg);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      color: #fff;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 30px;
-      padding: 0 8px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2.5px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
+    /* Deep Teal Top Header (Persis Referensi) */
+    .teal-header {
+      background: linear-gradient(160deg, var(--header-teal) 0%, var(--header-teal-dark) 100%);
+      color: #ffffff;
+      padding: 28px 24px 78px;
       position: relative;
     }
 
-    .brand-logo::after {
-      content: "";
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--coral);
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    .brand-name {
+    .header-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .more-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .nav-section-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #565a64;
-      text-transform: uppercase;
-      padding: 0 14px;
-      margin: 18px 0 8px;
-    }
-
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--sidebar-text);
+      letter-spacing: 1px;
       cursor: pointer;
-      transition: 0.16s ease;
-      user-select: none;
-    }
-
-    .nav-item:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-item.active {
-      background: var(--sidebar-active-bg);
-      color: var(--sidebar-active-text);
-      font-weight: 600;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .nav-icon {
-      width: 16px;
-      height: 16px;
-      opacity: 0.85;
-      flex-shrink: 0;
-    }
-
-    .nav-count {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #c5c8d0;
-    }
-
-    .nav-item.active .nav-count {
-      background: var(--coral);
-      color: #111216;
-    }
-
-    .sidebar-footer {
-      padding: 12px 14px 0;
-      font-size: 11px;
-      color: #565a64;
-      text-align: center;
-    }
-
-    /* Main Rounded Canvas */
-    .main-canvas {
-      flex: 1;
-      background: var(--canvas-bg);
-      border-radius: 26px;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      overflow: hidden;
-    }
-
-    /* Top Header */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .title-group .meta-sub {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .title-group h1 {
-      margin: 0;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .search-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--input-bg);
-      border-radius: 999px;
-      padding: 9px 16px;
-      min-width: 260px;
-    }
-
-    .search-pill svg {
-      width: 15px;
-      height: 15px;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .search-pill input {
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 13px;
-      width: 100%;
-      outline: none;
-    }
-
-    .sort-pill {
-      background: var(--input-bg);
-      color: var(--text-primary);
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .icon-circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       transition: 0.15s;
     }
 
-    .icon-circle-btn:hover {
-      border-color: var(--coral);
-      color: var(--coral);
+    .more-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
-    /* Capsule Cards Row (Interactive Filter Pills) */
-    .capsule-row {
+    /* Overlapping White Hero Card ("Stock Levels") */
+    .main-body {
+      padding: 0 20px 32px;
+      margin-top: -54px;
+      flex: 1;
       display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .capsule-pill {
-      background: var(--input-bg);
-      border: 1px solid transparent;
+    .hero-stock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hero-kicker {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hero-updated {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .hero-big-number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin: 2px 0 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-pill-btn {
+      width: 100%;
+      background: var(--cta-dark);
+      color: var(--cta-dark-text);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cta-pill-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .cta-pill-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Second Section: Product Listed (Persis Referensi) */
+    .listed-section {
+      padding: 4px 2px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .listed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .listed-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cube-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .listed-date-link {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .listed-count {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Capsule Cards Row (DESKTOP, LAPTOPS, PHONE, TABLETS, WATCH) */
+    .capsule-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .capsule-scroll::-webkit-scrollbar { display: none; }
+
+    .capsule-card {
+      flex: 0 0 auto;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
@@ -328,50 +266,51 @@
       cursor: pointer;
       transition: all 0.16s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .capsule-pill:hover {
-      border-color: var(--coral);
+    .capsule-card:hover {
+      border-color: var(--header-teal);
     }
 
-    .capsule-pill.active {
-      background: var(--coral);
-      color: #111216;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(242, 121, 121, 0.32);
+    .capsule-card.active {
+      background: var(--header-teal);
+      border-color: var(--header-teal);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(33, 93, 84, 0.25);
     }
 
-    .capsule-pill .cap-badge {
-      background: rgba(0, 0, 0, 0.08);
+    .capsule-qty {
+      background: rgba(128, 128, 128, 0.14);
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    .capsule-pill.active .cap-badge {
-      background: #111216;
+    .capsule-card.active .capsule-qty {
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
-    /* Manual Drawer */
+    /* Manual Drawer (Muncul saat tap tombol •••) */
     .manual-drawer {
       display: none;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
       gap: 12px;
       grid-template-columns: 1fr 1fr;
     }
 
-    .manual-drawer.open {
-      display: grid;
-    }
+    .manual-drawer.open { display: grid; }
+    @media (max-width: 680px) { .manual-drawer.open { grid-template-columns: 1fr; } }
 
     .drawer-box {
-      background: var(--card-bg);
-      border: 1px dashed var(--card-border);
+      background: var(--surface);
+      border: 1px dashed var(--border);
       border-radius: 14px;
       padding: 12px;
       text-align: center;
@@ -384,8 +323,8 @@
       height: 54px;
       margin-top: 6px;
       border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: var(--input-bg);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
       color: var(--text-primary);
       padding: 8px;
       font-size: 11.5px;
@@ -393,8 +332,8 @@
       outline: none;
     }
 
-    .pill-action-btn {
-      background: #111216;
+    .mini-btn {
+      background: var(--cta-dark);
       color: #ffffff;
       border: none;
       border-radius: 999px;
@@ -404,313 +343,89 @@
       cursor: pointer;
     }
 
-    /* Bento Grid Layout (Persis Struktur KangCokor) */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 290px;
-      gap: 18px;
-      align-items: start;
-    }
-
-    /* Card 1: Coral Hero Metric Card */
-    .hero-card {
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(242, 121, 121, 0.18);
-    }
-
-    .hero-top {
-      background: var(--coral);
-      color: #141518;
-      padding: 20px 22px 22px;
-    }
-
-    .hero-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.78;
-      margin-bottom: 10px;
-    }
-
-    .hero-number-row {
+    /* Search & Sort Bar */
+    .search-sort-bar {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .hero-unit-prefix {
-      font-size: 18px;
-      font-weight: 700;
-      opacity: 0.85;
-    }
-
-    .hero-number {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-bottom {
-      background: #111216;
-      color: #ffffff;
-      padding: 13px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .hero-sub-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .hero-sub-label {
-      font-size: 11px;
-      color: #8e929b;
-    }
-
-    .hero-sub-val {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #38d368;
-    }
-
-    .hero-pill-btn {
-      background: #ffffff;
-      color: #111216;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .hero-pill-btn:hover {
-      background: #f0f0f2;
-    }
-
-    /* Card 2: Category Bar Chart Card (Persis Total Visitors Card) */
-    .chart-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 20px 22px 16px;
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .card-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-
-    .chart-big-num {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .bars-wrap {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
-      height: 76px;
+      align-items: center;
     }
 
-    .bar-col {
+    .search-box {
       flex: 1;
+      min-width: 230px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
     }
 
-    .bar-track {
+    .search-box svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
       width: 100%;
-      max-width: 30px;
-      height: 54px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      outline: none;
     }
 
-    .bar-fill {
-      width: 100%;
-      min-height: 12px;
-      border-radius: 9px;
-      background: var(--bar-default);
-      transition: all 0.22s ease;
-    }
-
-    .bar-col:hover .bar-fill,
-    .bar-col.active .bar-fill {
-      background: var(--coral);
-    }
-
-    .bar-label {
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-    }
-
-    .bar-col.active .bar-label {
-      color: var(--coral);
-      font-weight: 700;
-    }
-
-    /* Right Column: Category Toggle Panel (Persis Barber Team Card) */
-    .side-panel-card {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .side-panel-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 14px;
-    }
-
-    .cat-switch-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cat-switch-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--row-border);
-      cursor: pointer;
-    }
-
-    .cat-switch-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
-    .cat-item-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .cat-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--coral-soft);
-      color: var(--coral-soft-text);
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cat-item-name {
+    .sort-select {
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
       font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Orders / Stock List Section Header */
+    .list-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .list-section-head h2 {
+      margin: 0;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
-    .cat-item-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--green-soft-text);
-    }
-
-    /* iOS-style Switch matching Barber team toggle */
-    .mini-switch {
-      width: 38px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      position: relative;
-      transition: 0.2s;
-      flex-shrink: 0;
-    }
-
-    .mini-switch::after {
-      content: "";
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #9ca3af;
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      transition: 0.2s;
-    }
-
-    .cat-switch-item.active .mini-switch {
-      background: #38c735;
-      border-color: #38c735;
-    }
-
-    .cat-switch-item.active .mini-switch::after {
-      background: #ffffff;
-      left: 18px;
-    }
-
-    /* Main Table Card (Persis Reservation List Card) */
-    .list-card {
-      grid-column: 1 / span 2;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 20px 22px;
-      overflow-x: auto;
-    }
-
-    .list-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .list-header h2 {
-      margin: 0;
-      font-size: 16px;
+    .add-action-link {
+      background: none;
+      border: none;
+      color: var(--accent-green);
+      font-size: 13.5px;
       font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
     }
 
-    .list-meta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
+    /* Listview Table (Clean & Responsive) */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     th {
@@ -719,13 +434,13 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
-      border-bottom: 1px solid var(--row-border);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--row-border);
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
@@ -734,7 +449,7 @@
     }
 
     tr:hover td {
-      background: rgba(128, 128, 128, 0.03);
+      background: var(--surface-subtle);
     }
 
     .num {
@@ -742,282 +457,183 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .subcat-label {
+    .col-no {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 36px;
+    }
+
+    .subcat-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .article-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
 
-    .article-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--code-bg);
-      color: var(--code-text);
-      padding: 4px 8px;
+    .desc-main {
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Status Pill Badges persis "Shipping" & "Pending" di screenshot */
+    .qty-status-pill {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      padding: 4px 11px;
       border-radius: 8px;
       font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .desc-text {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .price-text {
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    /* Status Pill Badges (Confirmed Green & Canceled Coral Style) */
-    .qty-pill {
-      display: inline-block;
-      min-width: 44px;
-      text-align: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
       font-weight: 700;
-      background: var(--green-soft);
-      color: var(--green-soft-text);
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
     }
 
-    .qty-pill.low {
-      background: var(--coral-soft);
-      color: var(--coral-soft-text);
+    .qty-status-pill.high {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .qty-status-pill.low {
+      background: var(--pill-amber-bg);
+      color: var(--pill-amber-text);
     }
 
     .empty-state {
       text-align: center;
-      padding: 40px 16px;
+      padding: 42px 16px;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.6;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1080px) {
-      .bento-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .side-panel-card {
-        grid-column: 1 / span 2;
-        grid-row: auto;
-      }
-      .list-card {
-        grid-column: 1 / span 2;
-      }
-    }
-
-    @media (max-width: 820px) {
-      body {
-        padding: 10px;
-      }
-      .app-shell {
-        flex-direction: column;
-        padding: 0 10px 10px;
-        border-radius: 26px;
-      }
-      .sidebar {
-        width: 100%;
-        padding: 16px 12px 10px;
-      }
-      .brand {
-        flex-direction: row;
-        margin-bottom: 10px;
-        gap: 10px;
-      }
-      .brand-logo {
-        width: 32px;
-        height: 32px;
-        margin-bottom: 0;
-      }
-      .nav-section-title,
-      .sidebar-footer {
-        display: none;
-      }
-      .nav-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-      .nav-item {
-        padding: 8px 12px;
-        white-space: nowrap;
-      }
-      .main-canvas {
-        padding: 18px 16px;
-        border-radius: 22px;
-      }
-      .bento-grid {
-        grid-template-columns: 1fr;
-      }
-      .side-panel-card,
-      .list-card {
-        grid-column: 1;
-      }
-      .search-pill {
-        min-width: 100%;
-      }
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <div>
-        <div class="brand">
-          <div class="brand-logo"></div>
-          <div class="brand-name">DigimapStock.</div>
-        </div>
-
-        <div class="nav-section-title">MAIN MENU</div>
-        <div class="nav-list" id="sidebarNav"></div>
-
-        <div class="nav-section-title">TOOLS</div>
-        <div class="nav-list">
-          <div class="nav-item" onclick="loadStockData(true)">
-            <div class="nav-left">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
-              <span>Refresh Data</span>
-            </div>
-          </div>
-          <div class="nav-item" onclick="toggleManualDrawer()">
-            <div class="nav-left">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="12" y1="18" x2="12" y2="12" />
-                <line x1="9" y1="15" x2="15" y2="15" />
-              </svg>
-              <span>Manual Input</span>
-            </div>
-          </div>
-        </div>
+  <div class="app-container">
+    <!-- Top Deep Teal Header -->
+    <header class="teal-header">
+      <div class="header-top-row">
+        <h1 class="header-title">Stock Position<br>DEVICES</h1>
+        <button class="more-btn" title="Manual Input / Upload" onclick="toggleManualDrawer()">•••</button>
       </div>
+    </header>
 
-      <div class="sidebar-footer">made with ❤️ by frans</div>
-    </aside>
-
-    <!-- Main Rounded Content Canvas -->
-    <main class="main-canvas">
-      <!-- Top Header -->
-      <div class="top-bar">
-        <div class="title-group">
-          <div class="meta-sub" id="reportMeta">Memuat informasi toko...</div>
-          <h1>Stock Position — DEVICES</h1>
+    <main class="main-body">
+      <!-- Overlapping White Hero Card (Stock Levels) -->
+      <section class="hero-stock-card">
+        <div class="hero-meta-row">
+          <span class="hero-kicker" id="heroKicker">Stock Levels</span>
+          <span class="hero-updated" id="reportMeta">Memuat data...</span>
         </div>
+        <div class="hero-big-number" id="heroTotalQty">0</div>
+        <button class="cta-pill-btn" id="refreshBtn" onclick="loadStockData(true)">Refresh Stock</button>
+      </section>
 
-        <div class="top-controls">
-          <div class="search-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      <!-- Second Section: Product Listed -->
+      <section class="listed-section">
+        <div class="listed-top">
+          <div class="listed-label">
+            <svg class="cube-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
             </svg>
-            <input type="text" id="searchInput" placeholder="Search Article or Deskripsi..." oninput="renderTable()" />
+            <span>Product Listed</span>
           </div>
-
-          <select class="sort-pill" id="sortBy" onchange="renderTable()">
-            <option value="subcat_asc">Sort: Sub-Kategori</option>
-            <option value="qty_desc">Sort: Qty Terbanyak</option>
-            <option value="qty_asc">Sort: Qty Tersedikit</option>
-            <option value="article_asc">Sort: Article A–Z</option>
-            <option value="price_desc">Sort: Harga Tertinggi</option>
-          </select>
-
-          <button class="icon-circle-btn" title="Refresh Data" onclick="loadStockData(true)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-              <path d="M21 3v5h-5" />
-            </svg>
-          </button>
+          <span class="listed-date-link" id="subMetaRight">All Categories &rsaquo;</span>
         </div>
-      </div>
+        <div class="listed-count" id="productListedCount">0</div>
+      </section>
 
       <!-- Capsule Cards Kategori (Tap/Click untuk Filter Listview) -->
-      <div class="capsule-row" id="capsuleRow"></div>
+      <div class="capsule-scroll" id="capsuleCards"></div>
 
-      <!-- Manual Input Drawer -->
+      <!-- Manual Input Drawer (Tersembunyi, buka via tombol ••• atau + Input Manual) -->
       <div class="manual-drawer" id="manualDrawer">
         <div class="drawer-box">
           <div><b>Upload File Excel (.xlsx)</b></div>
-          <div style="margin: 5px 0 8px;">Pilih file laporan stok dari perangkat Anda</div>
+          <div style="margin: 4px 0 8px;">Pilih file laporan stok dari perangkat</div>
           <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden />
-          <button class="pill-action-btn" onclick="document.getElementById('fileInput').click()">Pilih File Excel</button>
+          <button class="mini-btn" onclick="document.getElementById('fileInput').click()">Pilih File</button>
         </div>
         <div class="drawer-box">
-          <div><b>Copy-Paste dari Excel Online</b></div>
+          <div><b>Paste dari Excel Online</b></div>
           <textarea id="pasteArea" placeholder="Ctrl+A lalu Ctrl+C di Excel Online, tempel (Ctrl+V) di sini..."></textarea>
         </div>
       </div>
 
-      <!-- Bento Grid (Persis Referensi) -->
-      <div class="bento-grid">
-        <!-- Card 1: Coral Hero Card -->
-        <div class="hero-card">
-          <div class="hero-top">
-            <div class="hero-label" id="heroCategoryLabel">TOTAL DEVICES</div>
-            <div class="hero-number-row">
-              <span class="hero-unit-prefix">QTY</span>
-              <span class="hero-number" id="heroTotalQty">0</span>
-            </div>
-          </div>
-          <div class="hero-bottom">
-            <div class="hero-sub-info">
-              <span class="hero-sub-label">Varian Aktif</span>
-              <span class="hero-sub-val" id="heroSkuCount">0 SKU</span>
-            </div>
-            <button class="hero-pill-btn" onclick="selectCategory('ALL')">Show All</button>
-          </div>
+      <!-- Search & Sort -->
+      <div class="search-sort-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="Cari Article atau Deskripsi Produk..." oninput="renderTable()" />
         </div>
+        <select class="sort-select" id="sortBy" onchange="renderTable()">
+          <option value="subcat_asc">Urutkan: Sub-Kategori</option>
+          <option value="qty_desc">Urutkan: Total Qty Terbanyak</option>
+          <option value="qty_asc">Urutkan: Total Qty Tersedikit</option>
+          <option value="article_asc">Urutkan: Article (A–Z)</option>
+          <option value="price_desc">Urutkan: Harga Tertinggi</option>
+        </select>
+      </div>
 
-        <!-- Card 2: Mini Bar Chart Card -->
-        <div class="chart-card">
-          <div class="card-head">
-            <span class="card-kicker">DEVICES BY CATEGORY</span>
-            <span style="color: var(--text-secondary); font-weight: 700;">•••</span>
-          </div>
-          <div class="chart-big-num" id="chartFocusValue">0</div>
-          <div class="bars-wrap" id="categoryBars"></div>
-        </div>
+      <!-- Listview Section -->
+      <div class="list-section-head">
+        <h2 id="listHeading">Devices List</h2>
+        <button class="add-action-link" onclick="toggleManualDrawer()">+ Input Manual</button>
+      </div>
 
-        <!-- Card 3: Right Panel (Category Switch List) -->
-        <div class="side-panel-card">
-          <h3 class="side-panel-title">Sub-Kategori</h3>
-          <div class="cat-switch-list" id="sideCategoryList"></div>
-        </div>
-
-        <!-- Main Listview Table -->
-        <div class="list-card">
-          <div class="list-header">
-            <h2 id="listTitle">Stock list — ALL DEVICES</h2>
-            <span class="list-meta" id="listCountBadge">0 item</span>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Sub-Kategori</th>
-                <th>Article</th>
-                <th>Deskripsi Produk</th>
-                <th class="num">Harga Device</th>
-                <th class="num">Total Qty</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody">
-              <tr>
-                <td colspan="6" class="empty-state">Mengambil data stok terbaru...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Sub-Kategori</th>
+              <th>Article</th>
+              <th>Deskripsi Produk</th>
+              <th class="num">Harga Device</th>
+              <th class="num">Total Qty</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="6" class="empty-state">Mengambil data stok terbaru...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </main>
+
+    <footer class="footer">made with ❤️ by frans</footer>
   </div>
 
   <script>
@@ -1048,8 +664,11 @@
     }
 
     async function loadStockData(isManualRefresh = false) {
+      const btn = document.getElementById('refreshBtn');
       const meta = document.getElementById('reportMeta');
-      if (isManualRefresh) meta.textContent = 'Menyegarkan data...';
+      btn.disabled = true;
+      btn.textContent = 'Memuat Data...';
+      if (isManualRefresh) meta.textContent = 'Menyegarkan...';
 
       const cacheBuster = `?t=${Date.now()}`;
       const sources = [
@@ -1073,17 +692,20 @@
       }
 
       if (!loaded) {
-        meta.textContent = 'Menunggu sinkronisasi data';
+        meta.textContent = 'Menunggu sinkronisasi';
         document.getElementById('tableBody').innerHTML = `
           <tr>
             <td colspan="6" class="empty-state">
               File <code>data/stock.xlsx</code> belum tersedia.<br>
-              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> di tab <b>Actions</b>,<br>
-              atau klik <b>Manual Input</b> di menu kiri.
+              Jalankan <b>GitHub Actions (Sync OneDrive Stock)</b> pada tab <b>Actions</b>,<br>
+              atau tap <b>+ Input Manual</b> untuk upload / paste data.
             </td>
           </tr>
         `;
       }
+
+      btn.disabled = false;
+      btn.textContent = 'Refresh Stock';
     }
 
     function toggleManualDrawer() {
@@ -1198,11 +820,17 @@
       aggregatedItems = Array.from(map.values());
       document.getElementById('reportMeta').textContent = metaText;
 
-      updateDashboardUI();
+      updateSummaryUI();
       renderTable();
     }
 
-    function getCategoryStats() {
+    function selectCategory(cat) {
+      activeCategory = (activeCategory === cat && cat !== 'ALL') ? 'ALL' : cat;
+      updateSummaryUI();
+      renderTable();
+    }
+
+    function updateSummaryUI() {
       const stats = {};
       ORDERED_CATEGORIES.forEach(cat => {
         stats[cat] = { qty: 0, sku: 0 };
@@ -1220,100 +848,33 @@
         totalQty += item.qty;
       });
 
-      return { stats, totalQty, totalSku };
-    }
-
-    function selectCategory(cat) {
-      activeCategory = (activeCategory === cat && cat !== 'ALL') ? 'ALL' : cat;
-      updateDashboardUI();
-      renderTable();
-    }
-
-    function updateDashboardUI() {
-      const { stats, totalQty, totalSku } = getCategoryStats();
       const categories = Object.keys(stats);
+      const currentQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
+      const currentSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
 
-      // 1. Update Hero Coral Card
-      const activeQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
-      const activeSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
-      document.getElementById('heroCategoryLabel').textContent =
-        activeCategory === 'ALL' ? 'TOTAL DEVICES' : `TOTAL ${activeCategory}`;
-      document.getElementById('heroTotalQty').textContent = activeQty.toLocaleString('id-ID');
-      document.getElementById('heroSkuCount').textContent = `${activeSku} SKU Tersedia`;
+      // Update Hero Card & Product Listed
+      document.getElementById('heroKicker').textContent =
+        activeCategory === 'ALL' ? 'Stock Levels' : `Stock Levels • ${activeCategory}`;
+      document.getElementById('heroTotalQty').textContent = currentQty.toLocaleString('id-ID');
+      document.getElementById('productListedCount').textContent = currentSku.toLocaleString('id-ID');
+      document.getElementById('subMetaRight').innerHTML =
+        activeCategory === 'ALL' ? 'All Categories &rsaquo;' : `${activeCategory} &rsaquo;`;
 
-      // 2. Update Left Sidebar Navigation
-      const navItems = [
-        { key: 'ALL', label: 'Overview', count: totalQty },
-        ...categories.map(cat => ({
-          key: cat,
-          label: cat.charAt(0) + cat.slice(1).toLowerCase(),
-          count: stats[cat].qty
-        }))
-      ];
-
-      document.getElementById('sidebarNav').innerHTML = navItems.map(item => `
-        <div class="nav-item ${activeCategory === item.key ? 'active' : ''}" onclick="selectCategory('${item.key}')">
-          <div class="nav-left">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
-            </svg>
-            <span>${item.label}</span>
-          </div>
-          <span class="nav-count">${item.count}</span>
-        </div>
-      `).join('');
-
-      // 3. Update Capsule Cards Row
+      // Render Capsule Cards (ALL + DESKTOP, LAPTOPS, PHONE, TABLETS, WATCH)
       const capsuleHTML = [
-        `<div class="capsule-pill ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
+        `<div class="capsule-card ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">
           <span>ALL</span>
-          <span class="cap-badge">${totalQty}</span>
+          <span class="capsule-qty">${totalQty.toLocaleString('id-ID')}</span>
         </div>`,
         ...categories.map(cat => `
-          <div class="capsule-pill ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
+          <div class="capsule-card ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
             <span>${cat}</span>
-            <span class="cap-badge">${stats[cat].qty}</span>
+            <span class="capsule-qty">${stats[cat].qty.toLocaleString('id-ID')}</span>
           </div>
         `)
       ].join('');
-      document.getElementById('capsuleRow').innerHTML = capsuleHTML;
 
-      // 4. Update Mini Bar Chart Card (Persis Total Visitors Card)
-      document.getElementById('chartFocusValue').textContent = activeQty.toLocaleString('id-ID');
-      const maxCatQty = Math.max(...categories.map(c => stats[c].qty), 1);
-      document.getElementById('categoryBars').innerHTML = categories.map(cat => {
-        const heightPct = Math.max(20, Math.round((stats[cat].qty / maxCatQty) * 100));
-        const isActive = activeCategory === cat;
-        return `
-          <div class="bar-col ${isActive ? 'active' : ''}" onclick="selectCategory('${cat}')" title="${cat}: ${stats[cat].qty} unit">
-            <div class="bar-track">
-              <div class="bar-fill" style="height: ${heightPct}%;"></div>
-            </div>
-            <span class="bar-label">${cat.slice(0, 6)}</span>
-          </div>
-        `;
-      }).join('');
-
-      // 5. Update Right Side Category Switch Panel (Persis Barber Team Card)
-      document.getElementById('sideCategoryList').innerHTML = categories.map(cat => {
-        const isActive = activeCategory === cat;
-        const shortCode = cat.slice(0, 2);
-        return `
-          <div class="cat-switch-item ${isActive ? 'active' : ''}" onclick="selectCategory('${cat}')">
-            <div class="cat-item-left">
-              <div class="cat-avatar">${shortCode}</div>
-              <div>
-                <div class="cat-item-name">${cat}</div>
-                <div class="cat-item-sub">${stats[cat].qty} Unit • ${stats[cat].sku} SKU</div>
-              </div>
-            </div>
-            <div class="mini-switch"></div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('capsuleCards').innerHTML = capsuleHTML;
     }
 
     function renderTable() {
@@ -1339,11 +900,8 @@
         return a.subCat.localeCompare(b.subCat) || a.description.localeCompare(b.description);
       });
 
-      const totalFilteredQty = filtered.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById('listTitle').textContent =
-        activeCategory === 'ALL' ? 'Stock list — ALL DEVICES' : `Stock list — ${activeCategory}`;
-      document.getElementById('listCountBadge').textContent =
-        `${filtered.length} SKU • ${totalFilteredQty} Unit`;
+      document.getElementById('listHeading').textContent =
+        activeCategory === 'ALL' ? 'Devices List' : `${activeCategory} List`;
 
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada item <b>${activeCategory}</b> yang cocok dengan pencarian "<b>${keyword}</b>".</td></tr>`;
@@ -1351,15 +909,18 @@
       }
 
       tbody.innerHTML = filtered.map((item, idx) => {
-        const lowClass = item.qty <= 2 ? 'low' : '';
+        let badgeClass = 'qty-status-pill';
+        if (item.qty >= 5) badgeClass += ' high';
+        else if (item.qty <= 2) badgeClass += ' low';
+
         return `
           <tr>
-            <td>${idx + 1}</td>
-            <td><span class="subcat-label">${item.subCat}</span></td>
-            <td><span class="article-code">${item.article}</span></td>
-            <td><span class="desc-text">${item.description}</span></td>
-            <td class="num price-text">Rp ${item.price.toLocaleString('id-ID')}</td>
-            <td class="num"><span class="qty-pill ${lowClass}">${item.qty}</span></td>
+            <td class="col-no">${idx + 1}</td>
+            <td><span class="subcat-chip">${item.subCat}</span></td>
+            <td><span class="article-mono">${item.article}</span></td>
+            <td><div class="desc-main">${item.description}</div></td>
+            <td class="num price-val">Rp ${item.price.toLocaleString('id-ID')}</td>
+            <td class="num"><span class="${badgeClass}">${item.qty}</span></td>
           </tr>
         `;
       }).join('');
