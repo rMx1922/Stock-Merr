@@ -12,8 +12,6 @@
       --app-bg: #f8f9fc;
       --surface: #ffffff;
       --surface-subtle: #f1f3f8;
-      --hero-bg: #151722;
-      --hero-bg-end: #1e2130;
       --indigo: #635bff;
       --indigo-soft: rgba(99, 91, 255, 0.12);
       --emerald: #10b981;
@@ -25,17 +23,14 @@
       --text-muted: #9ca3af;
       --border: #eaecf2;
       --shadow-sm: 0 4px 16px rgba(17, 24, 39, 0.04);
-      --shadow-hero: 0 14px 30px rgba(21, 23, 34, 0.22);
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --outer-bg: #07080b;
         --app-bg: #0f1117;
         --surface: #171a23;
         --surface-subtle: #202430;
-        --hero-bg: #1b1e2b;
-        --hero-bg-end: #242838;
         --indigo: #7c75ff;
         --indigo-soft: rgba(124, 117, 255, 0.18);
         --emerald: #34d399;
@@ -47,8 +42,25 @@
         --text-muted: #6b7280;
         --border: #252936;
         --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
-        --shadow-hero: 0 16px 34px rgba(0, 0, 0, 0.5);
       }
+    }
+
+    :root[data-theme="dark"] {
+      --outer-bg: #07080b;
+      --app-bg: #0f1117;
+      --surface: #171a23;
+      --surface-subtle: #202430;
+      --indigo: #7c75ff;
+      --indigo-soft: rgba(124, 117, 255, 0.18);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --coral: #f87171;
+      --coral-soft: rgba(248, 113, 113, 0.16);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border: #252936;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -65,6 +77,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .app-container {
@@ -77,9 +90,10 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+      transition: background 0.2s ease;
     }
 
-    /* Top Greeting-Style Header (Persis Referensi) */
+    /* Top Header */
     .top-header {
       display: flex;
       justify-content: space-between;
@@ -123,6 +137,7 @@
       box-shadow: var(--shadow-sm);
       transition: 0.15s;
       position: relative;
+      padding: 0;
     }
 
     .circle-icon-btn:hover {
@@ -135,6 +150,21 @@
       cursor: not-allowed;
     }
 
+    .theme-badge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      background: var(--indigo);
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1.5px 4.5px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
     .status-dot {
       position: absolute;
       top: 9px;
@@ -145,81 +175,7 @@
       background: var(--coral);
     }
 
-    /* Dark Obsidian Hero Card (Persis Kartu "Total Balance") */
-    .hero-card {
-      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-end) 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 20px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      box-shadow: var(--shadow-hero);
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .hero-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.72);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-value-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hero-big-num {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-unit-tag {
-      font-size: 14px;
-      font-weight: 700;
-      color: #34d399;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-subtext {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    .hero-indigo-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: var(--indigo);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(99, 91, 255, 0.4);
-      transition: 0.15s;
-    }
-
-    .hero-indigo-badge:hover {
-      transform: scale(1.04);
-    }
-
-    /* Overview Section (2 Cards dengan Sparkline persis Income & Expenses) */
+    /* Overview Section (2 Cards dengan Sparkline Curves) */
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -254,7 +210,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 15px 16px 12px;
+      padding: 16px 16px 12px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -264,7 +220,7 @@
     .metric-kicker {
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .metric-kicker.green { color: var(--emerald); }
@@ -279,7 +235,7 @@
     }
 
     .metric-val {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -287,7 +243,7 @@
     }
 
     .metric-suffix {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -452,7 +408,7 @@
       max-width: 100%;
     }
 
-    /* Listview Card Container (Persis Recent Transactions) */
+    /* Listview Card Container */
     .list-card-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -502,7 +458,6 @@
       width: 34px;
     }
 
-    /* Icon Badge Kategori bergaya logo transaksi di screenshot */
     .cat-badge {
       display: inline-flex;
       align-items: center;
@@ -567,7 +522,6 @@
 
     /* ============================================================
        MOBILE UI (<= 680px): TANPA SCROLL SAMPING
-       Gaya 2-sisi ala Recent Transactions di Referensi
        ============================================================ */
     @media (max-width: 680px) {
       .app-container {
@@ -575,16 +529,14 @@
         gap: 15px;
       }
       .page-title {
-        font-size: 22px;
+        font-size: 21px;
       }
-      .hero-card {
-        padding: 18px;
-      }
-      .hero-big-num {
-        font-size: 28px;
+      .circle-icon-btn {
+        width: 38px;
+        height: 38px;
       }
       .metric-val {
-        font-size: 19px;
+        font-size: 21px;
       }
       .sort-select {
         width: 100%;
@@ -681,12 +633,21 @@
         <h1 class="page-title">Stock Position — DEVICES</h1>
       </div>
       <div class="header-actions">
+        <!-- Appearance Toggle Button (Default: Auto by Device) -->
+        <button class="circle-icon-btn" id="themeBtn" title="Appearance: Auto (Device)" onclick="cycleAppearance()">
+          <span id="themeIcon"></span>
+          <span class="theme-badge" id="themeBadge">AUTO</span>
+        </button>
+
+        <!-- Refresh Stock Button -->
         <button class="circle-icon-btn" id="refreshBtn" title="Refresh Stock" onclick="loadStockData(true)">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
             <path d="M21 3v5h-5" />
           </svg>
         </button>
+
+        <!-- Manual Input Drawer Button -->
         <button class="circle-icon-btn" title="Manual Input" onclick="toggleManualDrawer()">
           <span class="status-dot"></span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -699,25 +660,7 @@
       </div>
     </header>
 
-    <!-- Dark Obsidian Hero Card (Persis Total Balance Card) -->
-    <section class="hero-card">
-      <div class="hero-left">
-        <div class="hero-label" id="heroLabel">Stock Position DEVICES</div>
-        <div class="hero-value-row">
-          <span class="hero-big-num" id="heroQtyValue">0</span>
-          <span class="hero-unit-tag">QTY</span>
-        </div>
-        <div class="hero-subtext" id="heroSubtext">Semua kategori perangkat</div>
-      </div>
-      <div class="hero-indigo-badge" title="Tampilkan Semua Kategori" onclick="selectCategory('ALL')">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-          <polyline points="16 7 22 7 22 13" />
-        </svg>
-      </div>
-    </section>
-
-    <!-- Overview Section (2 Kartu dengan Sparkline Curves) -->
+    <!-- Overview Section (2 Cards dengan Sparkline Curves) -->
     <div class="section-head">
       <h2 class="section-title">Overview</h2>
       <button class="section-link" id="overviewFilterLabel" onclick="selectCategory('ALL')">All Categories &rsaquo;</button>
@@ -822,9 +765,66 @@
     const LOCAL_SYNCED_XLSX = './data/stock.xlsx';
     const ONEDRIVE_SHARE_URL = 'https://1drv.ms/x/c/732ebcd56105d113/IQCuRSMFfG1lSb-vuQiZjfUqATyuiM9Zgct30gTSrdsmkfU';
     const ORDERED_CATEGORIES = ['DESKTOP', 'LAPTOPS', 'PHONE', 'TABLETS', 'WATCH'];
+    const THEME_MODES = ['auto', 'light', 'dark'];
 
     let aggregatedItems = [];
     let activeCategory = 'ALL';
+    let currentThemeMode = localStorage.getItem('digimap_ui_theme') || 'auto';
+
+    // Appearance Management (Default: Auto by Device)
+    function applyAppearance(mode) {
+      currentThemeMode = THEME_MODES.includes(mode) ? mode : 'auto';
+      const root = document.documentElement;
+      const iconEl = document.getElementById('themeIcon');
+      const badgeEl = document.getElementById('themeBadge');
+      const btnEl = document.getElementById('themeBtn');
+
+      if (currentThemeMode === 'auto') {
+        root.removeAttribute('data-theme');
+        badgeEl.textContent = 'AUTO';
+        btnEl.title = 'Appearance: Auto (Default Device)';
+        iconEl.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        `;
+      } else if (currentThemeMode === 'light') {
+        root.setAttribute('data-theme', 'light');
+        badgeEl.textContent = 'LIGHT';
+        btnEl.title = 'Appearance: Light Mode';
+        iconEl.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        `;
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        badgeEl.textContent = 'DARK';
+        btnEl.title = 'Appearance: Dark Mode';
+        iconEl.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        `;
+      }
+    }
+
+    function cycleAppearance() {
+      const nextIdx = (THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length;
+      const nextMode = THEME_MODES[nextIdx];
+      localStorage.setItem('digimap_ui_theme', nextMode);
+      applyAppearance(nextMode);
+    }
 
     function toOneDriveApiUrl(shareUrl) {
       const b64 = btoa(unescape(encodeURIComponent(shareUrl)))
@@ -1032,13 +1032,6 @@
       const currentQty = activeCategory === 'ALL' ? totalQty : (stats[activeCategory]?.qty || 0);
       const currentSku = activeCategory === 'ALL' ? totalSku : (stats[activeCategory]?.sku || 0);
 
-      // Update Dark Hero Card (Stock Position DEVICES + QTY)
-      document.getElementById('heroLabel').textContent =
-        activeCategory === 'ALL' ? 'Stock Position DEVICES' : `Stock Position • ${activeCategory}`;
-      document.getElementById('heroQtyValue').textContent = currentQty.toLocaleString('id-ID');
-      document.getElementById('heroSubtext').textContent =
-        activeCategory === 'ALL' ? `Dari ${totalSku} Article terdaftar` : `Kategori ${activeCategory}`;
-
       // Update 2 Overview Cards (Stock Position DEVICES QTY & Product Listed Article)
       document.getElementById('overviewQty').textContent = currentQty.toLocaleString('id-ID');
       document.getElementById('overviewArticle').textContent = currentSku.toLocaleString('id-ID');
@@ -1132,7 +1125,10 @@
       }).join('');
     }
 
-    window.addEventListener('DOMContentLoaded', () => loadStockData(false));
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAppearance(currentThemeMode);
+      loadStockData(false);
+    });
   </script>
 </body>
 </html>
